@@ -196,3 +196,25 @@ test('foods: hidden until simc has checked them; food:check checks them alone on
     assert.deepStrictEqual(await H['food:check']({}, 'again'), { checked: true }, 'nothing to do the second time');
   } finally { fs.rmSync(ud + '/loot.json', { force: true }); fs.rmSync(path.join(ud, 'food-check.json'), { force: true }); }
 });
+
+test('voidcores option: simc gets the raised weapon / trinket in Top Gear, Droptimizer and Best in Slot; off by default', async () => {
+  const text = ['warrior="Bob"', 'spec=arms', 'level=90', 'head=,id=10', 'finger1=,id=12', 'finger2=,id=13', '# Blade (334)', 'main_hand=,id=20,bonus_id=12854', '# Charm (331)', 'trinket1=,id=21,bonus_id=12853', '# Other Charm (300)', 'trinket2=,id=23',
+    '# Bag Charm (321)', '# trinket1=,id=22,bonus_id=12846'].join('\n');
+  const fight = { fightStyle: 'Patchwerk' }, last = () => fs.readFileSync(process.env.FAKESIMC_LOG, 'utf8');
+  const run = async (h, extra) => { fs.writeFileSync(process.env.FAKESIMC_LOG, ''); await H[h]({}, { text, threads: 1, topN: 3, fight, precision: 'fast', report: false, maxRounds: 2, consumables: {}, ...extra }); return last(); };
+  for (const h of ['sim:topgear', 'sim:bis']) {
+    const on = await run(h, { voidcore: true });
+    assert.match(on, /main_hand=,id=20,bonus_id=12854,ilevel=341/, h);
+    assert.match(on, /id=22,bonus_id=12846,ilevel=328/, h + ': bag trinket (Hero 6/6)');
+    assert.doesNotMatch(on, /id=21,bonus_id=12853,ilevel=/, h + ': Myth 5/6 untouched');
+    assert.doesNotMatch(await run(h, {}), /ilevel=341/, h + ': off by default');
+  }
+  fs.writeFileSync(ud + '/loot.json', JSON.stringify({ builtAt: new Date().toISOString(), consVer: 2, craftVer: 2, embVer: 1, crafted: [], embellishments: [], tierSets: [],
+    instances: { 900: { name: 'Test Raid', bosses: { 1: { name: 'Boss One', items: [30010, 30003] } } } },
+    items: { 30010: { name: 'Drop Sword', ilvl: 318, cls: 2, sub: 7, inv: 13 }, 30003: { name: 'Drop Band', ilvl: 318, cls: 4, sub: 0, inv: 11 } } }));
+  try {
+    const r = await H['sim:drop']({}, { text, threads: 1, instanceIds: ['900'], ilvl: 334, instanceSources: {}, fight, precision: 'fast', report: false, voidcore: true, upgrade: 'none' });
+    assert.match(last(), /main_hand=,id=20,bonus_id=12854,ilevel=341/, 'baseline weapon raised');
+    assert.ok(r.rows.some(x => /Drop Band \(334\)/.test(x.name)), 'a ring drop keeps its level ' + r.rows.map(x => x.name));
+  } finally { fs.rmSync(ud + '/loot.json', { force: true }); }
+});

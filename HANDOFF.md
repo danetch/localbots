@@ -1,7 +1,7 @@
 POLYGNOME (formerly LOCALBOTS) - PROJECT HANDOFF
 ================================================
 
-=== START HERE (state on 27 Oct 2026 morning, app v0.10.5, 93 tests; see "27 OCT" at the end for the latest changes) ===
+=== START HERE (state on 27 Oct 2026 morning, app v0.10.6, 95 tests; see "27 OCT" at the end for the latest changes) ===
 New conversation: attach the GitHub repo danetch/localbots, read this START HERE and README.md, then wait for the user's request.
 Everything below START HERE is a chronological log (oldest first, 21 Oct -> 26 Oct); when two notes disagree, the later one wins.
 The old "FILE MAP", "FEATURES IMPLEMENTED", "KNOWN LIMITATIONS" and "ENVIRONMENT NOTES" sections (21 Oct) are outdated (zips, wago-only,
@@ -956,3 +956,17 @@ for minor-patch PTRs like 12.1.7).
   mkRules: embItemIds (item ids) + embLists (8960) in embBonusIds -> isEmb() counts them in Top Gear, Droptimizer, Best in Slot.
   Crafted variants: a base embellished by itself gets NO embellishment reagent, its plain version is labelled "(embellished)" and counts;
   the Crafted gear card marks those items. Fixture test/fixtures/native-emb (real rows) + units test.
+
+=== 29 NOV: v0.10.6 — ASCENDANT VOIDCORES OPTION ===
+- End of season: an Ascendant Voidcore (Voidforge, 12.0.5; item 268552, spells 1282778 / 1282784 / 1282787) raises one fully upgraded
+  weapon, off-hand or trinket. User's in-game numbers: crafted 331 -> 337 (+6), Myth 6/6 334 -> 341 (+7). The real +6/+7 rule is NOT
+  known (game tables read 29 Nov: no plain type-1 ilvl bonus found; spell 1282787 effect 266 misc 5440, 1282778 effect 314 tree 5917 ->
+  bonus lists 12798 / 12806 / 12497 with type 34 / 49 / 10 bonuses). User: "use crafted +6, others +7 for the time being" ->
+  lib/voidcore.js GAIN; change it there when the rule is known.
+- User choices: fully upgraded only (Hero or Myth at the track's last level from the item's upgrade bonus id; crafted at the crafted
+  maximum, crafted rules ilvl), NO limit on Voidcores. Champion and items without a known track: untouched. Never applied twice
+  (raised items are above their maximum).
+- Options card checkbox #vc_on (all modes, remembered: localStorage lb_vc), sent as voidcore. main.js withVoidcore(): the export text
+  (equipped AND bag lines) is raised first (ilevel=, comment "Name · Voidcore (341)"), so simc's baseline and every later step see it;
+  Top Gear also raises items that just became 6/6 through "Upgrades" (voidcore.pools); crafted variants (voidcore.variants); loot drops
+  only with Loot source › Upgrades = fully upgraded (voidcore.drops: Hero / Myth maxima). Tests: units + e2e (all three modes).

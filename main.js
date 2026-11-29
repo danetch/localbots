@@ -13,6 +13,7 @@ const bossLib = require('./lib/boss');
 const itemsLib = require('./lib/items');
 const engineLib = require('./lib/engine');
 const upgradeLib = require('./lib/upgrade');
+const voidcoreLib = require('./lib/voidcore');
 const enhLib = require('./lib/enhance');
 const drLib = require('./lib/dr');
 const foodsLib = require('./lib/foods');
@@ -534,7 +535,21 @@ async function rankConsumables(simcPath, setText, consumables, current, args, ra
 }
 const consInExport = (text, k) => (new RegExp(`^\\s*${k}\\s*=\\s*([\\w:.\\-]+)\\s*$`, 'm').exec(text) || [])[1];
 
+// Ascendant Voidcores option (lib/voidcore.js): eligible weapons / off-hands / trinkets of the export are raised first (equipped and bags),
+// so every later step (upgrades, gems, Catalyst, simc's baseline) sees them; loot drops and crafted variants are raised where they are made.
+function voidCtx() {
+  const L = loadLoot(), R = loadCraftRules();
+  return { upgrade: enhanceDb().upgrade, prog: loadProg(), craftMax: +R.ilvl || 331,
+    craftIds: new Set([...(L?.crafted || []).map(c => String(c.id)), ...(R.extraItems || []).map(x => String(x.id))]) };
+}
+function withVoidcore(o, log) {
+  if (!o.voidcore) return o;
+  const ctx = voidCtx(), r = voidcoreLib.text(o.text, ctx);
+  log(`>> Voidcores: crafted +${voidcoreLib.GAIN.crafted}, others +${voidcoreLib.GAIN.track} on fully upgraded weapons, off-hands and trinkets; ${r.done.length} of your item(s) raised${r.done.length ? ': ' + r.done.map(d => `${d.name} ${d.from} → ${d.to}`).join(', ') : ''}`);
+  return { ...o, text: r.text, _vc: ctx };
+}
 ipcMain.handle('sim:topgear', run(async (o, tmp) => {
+  o = withVoidcore(o, emitLog);
   const { text, topN, fight, catalyst, crafted } = o, fine = fineOf(o), threads = o.threads;
   const simcPath = await needSimc();
   const log = emitLog;
@@ -546,6 +561,7 @@ ipcMain.handle('sim:topgear', run(async (o, tmp) => {
     const P = loadProg(), up = upgradeLib.upgradePools(parsed, o.upgradeBags, enhanceDb().upgrade, P);
     log(`>> Upgrades: ${up.length} ${o.upgradeBags === 'all' ? 'item(s)' : 'bag item(s)'} raised to their track's maximum${up.length ? ': ' + up.map(u => `${u.name} ${u.from} → ${u.to} (${u.track})`).join(', ') : ''}`);
     if (up.some(u => /gladiat|aspirant|combatant|pvp/i.test(u.name))) log('>> Upgrades: PvP items follow the upgrade track their bonus ids show; their real PvP upgrade path may differ.');
+    if (o._vc) { const d = voidcoreLib.pools(parsed, o._vc); if (d.length) log(`>> Voidcores: ${d.length} upgraded item(s) raised: ${d.map(x => `${x.name} ${x.from} → ${x.to}`).join(', ')}`); }
   }
   const base = tg.baseSlots(parsed.equipped);
   tg.titanPools(parsed, rules);
@@ -557,6 +573,7 @@ ipcMain.handle('sim:topgear', run(async (o, tmp) => {
   // search slots/embellishments with the best pair only; (3) the crafted pieces of the top finalists then get every stat-pair combination,
   // simulated together. famItems: crafted item without its stat pair -> the same piece with every ticked pair.
   const cv = craftedVariants(crafted, text, { base, dual: isDual(base, rules) });
+  if (o._vc && voidcoreLib.variants(cv, o._vc)) log('>> Voidcores: crafted weapons, off-hands and trinkets at the crafted maximum raised');
   const pairOf = it => (/crafted_stats=([^,]*)/.exec(it || '') || [])[1], famKey = it => String(it).replace(/,crafted_stats=[^,]*/, '');
   const famItems = new Map(), craftSlot = new Map();
   for (const v of cv) { const k = famKey(v.item); if (!famItems.has(k)) famItems.set(k, []); if (!famItems.get(k).includes(v.item)) famItems.get(k).push(v.item); parsed.labels[v.item] = v.label; craftSlot.set(v.item, v.slot.replace(/[12]$/, '')); }
@@ -721,6 +738,7 @@ function makeIlvlFor({ instanceIds, instanceSources, upgrade, ilvl }) {
 
 // ---------- Best in Slot ----------
 ipcMain.handle('sim:bis', run(async (o, tmp) => {
+  o = withVoidcore(o, emitLog);
   const fine = fineOf(o);
   const { text, threads, fight, instanceIds, ilvl, armor, includeWeapons, instanceSources, upgrade, consumables, catalyst, crafted, maxRounds = 5 } = o;
   const enh = o.enhance || {};                          // { ench: bool, gems: bool, add: [jewelbinder slots] }
@@ -738,6 +756,7 @@ ipcMain.handle('sim:bis', run(async (o, tmp) => {
     const lootSkipped = [];
     lootItems = loot.select(L, { primary: specs.primaryOf(text), primOf: itemsDb().prim, titan: rules.titan, dual, instanceIds, armor: specs.armorOf(text) || armor, includeWeapons, weapons: weaponsFor(text), shield: specs.canShield(text), ilvlFor, noSec: itemsDb().noSec, skipped: lootSkipped });
     ilvlFor.warn(log); logSkipped(lootSkipped, log);
+    if (o._vc) { const n = voidcoreLib.drops(lootItems, o._vc, upgrade === 'max'); log(n ? `>> Voidcores: ${n} fully upgraded weapon / off-hand / trinket drop(s) raised` : `>> Voidcores: drops get one only when they are fully upgraded (Loot source › Upgrades)`); }
     trace(`-- Loot candidates (${lootItems.length}): item (item level) · slots · sources`);
     for (const it of lootItems) trace(`   ${it.name} (${it.ilvl}) · ${it.slots.join('/')} · ${it.sources.join('; ')}`);
   }
@@ -746,6 +765,7 @@ ipcMain.handle('sim:bis', run(async (o, tmp) => {
   let cands = bis.buildCandidates(parsed, lootItems, ilvl, rules, base, consumables, consLabels);
   let tierSet = null;
   const cv = craftedVariants(crafted, text, { base, dual });
+  if (o._vc) voidcoreLib.variants(cv, o._vc);
   if (cv.length) { cands = bis.addCrafted(cands, cv, rules); log(`>> Crafted: ${cv.length} crafted variants added as candidates`); }
   tierSet = tierLib.setup(catalyst, text, loadLoot()?.tierSets, rules, loadProg().tier);
   if (tierSet) {
@@ -1091,6 +1111,7 @@ async function lootUpdate() {
   return true;
 }
 ipcMain.handle('sim:drop', run(async (o, tmp) => {
+  o = withVoidcore(o, emitLog);
   const { text, threads, instanceIds, ilvl, armor, includeWeapons, weapons, fight, instanceSources, upgrade, catalyst, crafted } = o, fine = fineOf(o);
   saveSettings({ ...loadSettings(), fight, threads, precision: o.precision });
   const simcPath = await needSimc();
@@ -1104,6 +1125,7 @@ ipcMain.handle('sim:drop', run(async (o, tmp) => {
   const lootSkipped = [];
   const items = loot.select(L, { primary: specs.primaryOf(text), primOf: itemsDb().prim, titan, dual, instanceIds, armor: specs.armorOf(text) || armor, includeWeapons, weapons: weaponsFor(text), shield: specs.canShield(text), ilvlFor, noSec: itemsDb().noSec, skipped: lootSkipped });
   ilvlFor.warn(log); logSkipped(lootSkipped, log);
+  if (o._vc) { const n = voidcoreLib.drops(items, o._vc, upgrade === 'max'); log(n ? `>> Voidcores: ${n} fully upgraded weapon / off-hand / trinket drop(s) raised` : `>> Voidcores: drops get one only when they are fully upgraded (Loot source › Upgrades)`); }
   const tierSet = tierLib.setup(catalyst, text, L.tierSets, rules, loadProg().tier);
   // Gems follow the slot like the enchant: the new piece gets the replaced piece's gems if it has (or can get) sockets.
   const KG = keepGems(text, base, log);
@@ -1119,7 +1141,8 @@ ipcMain.handle('sim:drop', run(async (o, tmp) => {
     const tw = tierSet && rules.maxCat >= 1 && tierSet.slots[slot] ? tierLib.twin(diff[slot], tierSet.slots[slot]) : null;
     if (tw) { list.push({ ...diff, [slot]: tw }); meta.push({ it, slot, twin: true }); }
   }
-  for (const v of craftedVariants(crafted, text, { dual })) {
+  const dcv = craftedVariants(crafted, text, { dual }); if (o._vc) voidcoreLib.variants(dcv, o._vc);
+  for (const v of dcv) {
     const cur = base[v.slot]; if (!cur) continue;
     const other = { finger1: 'finger2', finger2: 'finger1', trinket1: 'trinket2', trinket2: 'trinket1' }[v.slot];
     if (other && base[other] && tg.idOf(base[other]) === tg.idOf(v.item)) continue;

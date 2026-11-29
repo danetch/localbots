@@ -169,7 +169,9 @@ Tick one to simulate it instead of the exported build, or several to compare the
   <div class="row" data-modes="bis"><label><span class="lt">Max rounds<i class="hint" data-tip="Each round tests every possible change against the current set and keeps the best ones. The search stops earlier when a round finds no real gain.">i</i></span><input id="rounds" type="number" min="1" max="12" value="5"></label>
    <label><span class="lt">Enchants, gems &amp; consumables from round<i class="hint" data-tip="Round 1 settles the gear; consumables, enchants and gems are added from this round on. If the gear stops improving earlier, they join at the next round.">i</i></span><input id="consfrom" type="number" min="1" max="12" value="2"></label></div>
   <div class="row" data-modes="top drop bis" style="align-items:center"><label class="in"><input type="checkbox" id="cat" checked>Catalyst (tier) versions<i class="hint" data-tip="Each head, shoulder, chest, hands and legs item (bags and loot) is also tried as your class tier piece, as the Catalyst would convert it (same level, stats and effects), with the set bonuses.">i</i></label>
-   <label class="in" id="catmaxl">Max charges<i class="hint" data-tip="Catalyst charges you have. Empty: no limit." style="margin:0">i</i><input id="catmax" type="number" min="0" max="5" placeholder="any" style="width:60px"></label></div></details>
+   <label class="in" id="catmaxl">Max charges<i class="hint" data-tip="Catalyst charges you have. Empty: no limit." style="margin:0">i</i><input id="catmax" type="number" min="0" max="5" placeholder="any" style="width:60px"></label></div>
+  <div class="row" data-modes="top drop bis" style="margin-top:2px"><label class="in"><input type="checkbox" id="vc_on">Ascendant Voidcores on weapons, off-hands &amp; trinkets<i class="hint" data-tip="Every fully upgraded weapon, off-hand and trinket is simulated as if Voidforged: crafted items at the crafted maximum +6, Hero or Myth 6/6 items +7 (e.g. 331 → 337, 334 → 341). No limit on the number of Voidcores.
+Applies to your equipped and bag items, to crafted pieces, and to loot drops when Loot source › Upgrades is “Fully upgraded (x/6)”. Items below their track's maximum, Champion items and items without a known track are left as they are.">i</i></label></div></details>
 
  <details class="card sec" id="s_fight" open><summary><span class="n"></span>Fight<span class="sm" id="sm_fight"></span></summary>
   <div class="row" style="margin-top:0"><label><span class="lt">Boss fight<i class="hint" data-tip="A real boss of the current raids: mechanics, stage timings and kill length from BigWigs and Warcraft Logs, Bloodlust as in real kills.
@@ -632,6 +634,7 @@ function showTab(t){document.querySelectorAll('.tab').forEach(b=>{const on=b.dat
  for(const k of ['res','fight','hist','log'])$('p_'+k).hidden=k!==t;$('copy').style.display=t==='res'?'':'none'}
 document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('.tab');if(b)showTab(b.dataset.tab)};
 $('cat').addEventListener('change',()=>$('catmaxl').hidden=!$('cat').checked);
+try{$('vc_on').checked=localStorage.getItem('lb_vc')==='1'}catch{}$('vc_on').addEventListener('change',()=>{try{localStorage.setItem('lb_vc',$('vc_on').checked?'1':'0')}catch{}});
 const collapseSections=()=>document.querySelectorAll('#setup details.sec').forEach(d=>d.open=false);
 $('colall').onclick=collapseSections;$('expall').onclick=()=>document.querySelectorAll('#setup details.sec:not([hidden])').forEach(d=>d.open=true);
 $('setbtn').onclick=()=>$('setdlg').showModal();$('setclose').onclick=()=>$('setdlg').close();
@@ -645,7 +648,7 @@ function updSum(){const set=(k,t)=>{const e=$('sm_'+k);if(e)e.textContent=t};
  set('char',t.trim()?`${cap(spec)} ${cap(cls)} · ${e} equipped · ${b} in bags`:'paste the /simc export');
  const sel=talBuilds.filter(x=>talSel.has(x.string)&&x.usable);set('tal',sel.length>1?`${sel.length} builds compared`:sel[0]?sel[0].name:'');
  const cat=$('cat').checked?('Catalyst'+($('catmax').value!==''?` (max ${$('catmax').value})`:'')):'no Catalyst';
- set('opt',[mode==='top'?`${$('top').value} finalists`:mode==='bis'?`${$('rounds').value} rounds`:'',cat].filter(Boolean).join(' · '));
+ set('opt',[mode==='top'?`${$('top').value} finalists`:mode==='bis'?`${$('rounds').value} rounds`:'',cat,$('vc_on').checked?'Voidcores':''].filter(Boolean).join(' · '));
  const bo=bosses.find(x=>x.id===$('boss').value);
  set('fight',(bo?`${bo.name.split(' — ')[0]} (${($('bdiff').selectedOptions[0]||{}).textContent||''})`:`${$('fs').selectedOptions[0].textContent.split(' (')[0]}, ${$('tg').value} target${+$('tg').value>1?'s':''}`)+` · ${$('dur').value}s`+({pull:' · lust at pull',time:` · lust at ${$('lustv').value}s`,pct:` · lust at ${$('lustv').value}%`}[$('lust').value]||''));
  const ov=['c_flask','c_food','c_potion','c_rune'].filter(i=>$(i).value).length;
@@ -660,7 +663,7 @@ $('txt').addEventListener('paste',()=>setTimeout(()=>{if(/^\s*\w+\s*=\s*"/m.test
 $('go').onclick=async()=>{
  collapseSections();showTab('res');setCopy('');setRep(null);const _f=getFight(),_b=bosses.find(b=>b.id===_f.boss);fightLabel=_b?` · ${_b.name.split(' — ')[0]} (${$('bdiff').selectedOptions[0]?.textContent.split(' ')[0]||''})`:` · ${$('fs').selectedOptions[0].textContent.split(' (')[0]}`;
  $('go').disabled=true;$('ptron').disabled=true;$('stop').disabled=false;$('log').textContent='';$('sum').textContent='';$('res').innerHTML='<div class="empty">Simulation running…</div>';startProg();let ok=false;
- const base={text:$('txt').value,threads:thrCount(),reserve:thrRes(),report:$('rep_on').checked,fight:getFight(),precision:$('prec').value,catalyst:{on:$('cat').checked,max:$('catmax').value===''?null:+$('catmax').value},crafted:getCrafted(),builds:talArgs()};
+ const base={text:$('txt').value,threads:thrCount(),reserve:thrRes(),report:$('rep_on').checked,fight:getFight(),precision:$('prec').value,catalyst:{on:$('cat').checked,max:$('catmax').value===''?null:+$('catmax').value},voidcore:$('vc_on').checked,crafted:getCrafted(),builds:talArgs()};
  try{
   if(mode==='top'){const r=await api.run({...base,topN:+$('top').value,upgradeBags:$('tgup').value,enhance:getEnh(),consumables:Object.fromEntries(Object.entries(consSel).map(([k,s])=>[k,[...s]]))});showAny('top',r);pushHist('Top Gear',r.builds?r.builds.length+' talent builds':r.rows[0]?`${fmt(r.rows[0].mean)} (${sgn(r.rows[0].delta)})`:'no result',r)}
   else if(mode==='drop'){const r=await api.drop({...base,...lootArgs()});showAny('drop',r);pushHist('Droptimizer',r.builds?r.builds.length+' talent builds':r.rows[0]?`${r.rows[0].name} ${sgn(r.rows[0].delta)}`:'no result',r)}

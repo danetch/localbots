@@ -586,3 +586,39 @@ test('embellished by themselves: read from the game tables, counted toward the l
   assert.ok(loa.length && loa.every(x => !/embellishment=/.test(x.item) && x.emb && /\(embellished\)/.test(x.label)), JSON.stringify(loa));
   assert.ok(v.some(x => x.base === 'Plain Band' && /embellishment=blessed_pango_charm/.test(x.item)), 'other bases still get the reagent');
 });
+
+// Ascendant Voidcores (29 Nov 2026, user's rule for now): fully upgraded weapons / off-hands / trinkets, crafted +6, Hero or Myth 6/6 +7.
+test('voidcores: fully upgraded weapons, off-hands and trinkets only; crafted +6, Hero/Myth 6/6 +7; never twice', () => {
+  const fs = require('fs'), path = require('path'), vc = require('../lib/voidcore'), tg = require('../lib/topgear');
+  const D = f => JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', f), 'utf8'));
+  const S = D('season.json'), ctx = { upgrade: D('enhance.json').upgrade, craftMax: 331, craftIds: new Set(['240000']),
+    prog: { tracks: D('progression.json').tracks, upgradeTracks: (S.season || S).upgradeTracks } };
+  const myth6 = ',id=1,bonus_id=12854', myth5 = ',id=2,bonus_id=12853', hero6 = ',id=3,bonus_id=12846', champ6 = ',id=4,bonus_id=12838';
+  assert.strictEqual(vc.gainOf(myth6, 'A (334)', ctx), 7);
+  assert.strictEqual(vc.gainOf(hero6, 'B (321)', ctx), 7);
+  assert.strictEqual(vc.gainOf(myth5, 'C (331)', ctx), 0, 'not fully upgraded');
+  assert.strictEqual(vc.gainOf(champ6, 'D (308)', ctx), 0, 'Champion not eligible');
+  assert.strictEqual(vc.gainOf(',id=240000,ilevel=331', '', ctx), 6, 'crafted at the maximum');
+  assert.strictEqual(vc.gainOf(',id=240000,ilevel=328', '', ctx), 0, 'crafted below the maximum');
+  assert.strictEqual(vc.gainOf(',id=5,bonus_id=999', 'E (334)', ctx), 0, 'no known track');
+  assert.strictEqual(vc.gainOf(myth6 + ',ilevel=341', 'A (341)', ctx), 0, 'already raised');
+  // the export: equipped and bag lines of the right slots only, comment shows the new level
+  const text = ['warrior="Bob"', 'spec=fury', 'level=90', '# Blade (334)', `main_hand=${myth6}`, '# Ring (334)', `finger1=${myth6}`,
+    '# Charm (321)', `trinket1=${hero6}`, '# Old Charm (331)', `trinket2=${myth5}`, '# Bag Sword (331)', `# off_hand=,id=240000,ilevel=331`].join('\n');
+  const r = vc.text(text, ctx);
+  assert.deepStrictEqual(r.done.map(d => `${d.name} ${d.from}>${d.to}`), ['Blade 334>341', 'Charm 321>328', 'Bag Sword 331>337']);
+  assert.match(r.text, /# Blade · Voidcore \(341\)\nmain_hand=,id=1,bonus_id=12854,ilevel=341/);
+  assert.match(r.text, /finger1=,id=1,bonus_id=12854\n/, 'rings untouched');
+  assert.match(r.text, /trinket2=,id=2,bonus_id=12853\n/, 'Myth 5/6 untouched');
+  assert.match(r.text, /# off_hand=,id=240000,ilevel=337$/, 'bag line raised too');
+  assert.strictEqual(vc.text(r.text, ctx).done.length, 0, 'a second pass changes nothing');
+  const p = tg.parse(r.text);
+  assert.ok(p.equipped.main_hand.includes(',id=1,bonus_id=12854,ilevel=341') && p.pools.off_hand.includes(',id=240000,ilevel=337'));
+  // crafted variants and loot drops
+  const vars = [{ slot: 'trinket1', item: ',id=240000,ilevel=331', label: 'Crafted Charm (331)' }, { slot: 'wrist', item: ',id=240000,ilevel=331', label: 'Crafted Bracers (331)' }];
+  assert.strictEqual(vc.variants(vars, ctx), 1);
+  assert.deepStrictEqual(vars.map(v => v.label), ['Crafted Charm (337, Voidcore)', 'Crafted Bracers (331)']);
+  const drops = () => [{ ilvl: 334, slots: ['main_hand'] }, { ilvl: 321, slots: ['trinket1', 'trinket2'] }, { ilvl: 308, slots: ['off_hand'] }, { ilvl: 334, slots: ['head'] }];
+  const d1 = drops(); assert.strictEqual(vc.drops(d1, ctx, true), 2); assert.deepStrictEqual(d1.map(x => x.ilvl), [341, 328, 308, 334]);
+  const d2 = drops(); assert.strictEqual(vc.drops(d2, ctx, false), 0, 'drops as dropped are not fully upgraded');
+});
