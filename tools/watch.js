@@ -3,7 +3,8 @@
 // (label "watch") when one changes. State: .github/watch-state.json (committed by the workflow). The first run only records a baseline.
 //   node tools/watch.js [--dry]     env: GITHUB_TOKEN, GITHUB_REPOSITORY (issues), WCL_CLIENT_ID / WCL_CLIENT_SECRET (optional)
 // Signals:
-//   ptrBuild    live / PTR (wowt) / beta (wow_beta) versions from Blizzard's version service (lib/versions.js; wago.tools as fallback),
+//   ptrBuild    live / PTR / beta (wow_beta) versions; PTR = the newer of wowt and wowxptr (second PTR: 12.2.0 was tested there while
+//               wowt stayed on the live 12.1.7 build, Dec 2026) -> ptr + ptrGame, both PTR versions in ptrs from Blizzard's version service (lib/versions.js; wago.tools as fallback),
 //               liveRegions = live version per region
 //   seasonStart the previewed raid (data/season-ptr.json) is live AND Warcraft Logs has kills of it since it went live (liveSince):
 //               the season has started -> the workflow merges the "Season start" pull request
@@ -14,6 +15,7 @@
 //   simc        simc's PTR client data version (client_data_version_ptr.inc) and season profile folders (profiles/MID3...)
 //   wcl         Warcraft Logs zones (a raid-testing zone appears there), only with the API client in the repo secrets
 // Outputs (GITHUB_OUTPUT): changed=true|false, new_instances / new_beta_instances = <ids for tools/journal-draft.js and season-draft.js>,
+// ptr_game / ptr_build = PTR product and build those PTR ids were read on,
 // went_live = <ids now live> (season-promote pull request), season_started=true|false + season_zone (Warcraft Logs zone id).
 const fs = require('fs'), path = require('path');
 const STATE = path.join(__dirname, '..', '.github', 'watch-state.json');
@@ -33,10 +35,12 @@ async function collect({ f = fetch, gh, env = process.env, log = () => {}, old =
   const V = require('../lib/versions');
   await tryDo('ptrBuild', async () => {
     const one = async p => { try { return await V.product(text, p); } catch { return null; } };
-    const [w, t, b] = [await one('wow'), await one('wowt'), await one('wow_beta')];
+    const [w, t, x, b] = [await one('wow'), await one('wowt'), await one('wowxptr'), await one('wow_beta')];
     if (!w) throw new Error('no live version (Blizzard and wago.tools)');
     out.liveRegions = Object.fromEntries(V.REGIONS.filter(r => w.regions[r]).map(r => [r, w.regions[r]]));
-    return { live: V.of(w, 'us'), ptr: t ? V.of(t, 'us') : null, beta: b ? V.of(b, 'us') : null, source: w.source };
+    const ptrs = Object.fromEntries([['wowt', t], ['wowxptr', x]].filter(([, r]) => r).map(([p, r]) => [p, V.of(r, 'us')]));
+    const ptrGame = V.newestPtr(ptrs);
+    return { live: V.of(w, 'us'), ptr: ptrGame ? ptrs[ptrGame] : null, ptrGame, ptrs, beta: b ? V.of(b, 'us') : null, source: w.source };
   });
   let live = null;
   const liveIds = async () => live || (live = csvIds(await text('https://wago.tools/db2/JournalInstance/csv')));
@@ -88,7 +92,7 @@ function changes(old, now) {
   const ch = [], had = k => old && old[k] !== undefined && now[k] !== undefined;
   if (had('ptrBuild')) {
     const o = old.ptrBuild || {}, n = now.ptrBuild || {};
-    if (n.ptr && n.ptr !== o.ptr) ch.push({ key: 'ptrBuild', title: `New PTR build ${n.ptr}`, body: `PTR (wowt) ${o.ptr || 'none'} → **${n.ptr}** (live ${n.live}).\n\nPolygnome: the "Season preview" setting reads this build; nothing to do unless a new raid shows up.` });
+    if (n.ptr && n.ptr !== o.ptr) ch.push({ key: 'ptrBuild', title: `New PTR build ${n.ptr}`, body: `PTR (${n.ptrGame || 'wowt'}) ${o.ptr || 'none'} → **${n.ptr}** (live ${n.live}).\n\nPolygnome: the "Season preview" setting reads this build; nothing to do unless a new raid shows up.` });
     if (n.beta && n.beta !== o.beta) ch.push({ key: 'betaBuild', title: `New beta build ${n.beta}`, body: `Beta (wow_beta) ${o.beta || 'none'} → **${n.beta}**: a new expansion is in testing (expansion.qualityRanks, crafted rules...).` });
   }
   for (const [k, label, field] of [['ptrRaids', 'PTR', 'newInstances'], ['betaRaids', 'beta', 'newBetaInstances']]) {
@@ -142,7 +146,7 @@ async function main() {
   if (!dry && (!old || JSON.stringify(old.values) !== JSON.stringify(merged))) fs.writeFileSync(STATE, JSON.stringify({ values: merged }, null, 1) + '\n');
   const ids = f => ch.flatMap(c => c[f] || []).join(',');
   const st = merged.seasonStart;   // reported every day while true: the merge step is idempotent (nothing to do once promoted)
-  if (env.GITHUB_OUTPUT) fs.appendFileSync(env.GITHUB_OUTPUT, `changed=${ch.length > 0}\nnew_instances=${ids('newInstances')}\nnew_beta_instances=${ids('newBetaInstances')}\nwent_live=${ids('wentLive')}\nseason_started=${!!st?.started}\nseason_zone=${st?.started ? st.zone : ''}\n`);
+  if (env.GITHUB_OUTPUT) fs.appendFileSync(env.GITHUB_OUTPUT, `changed=${ch.length > 0}\nptr_game=${merged.ptrBuild?.ptrGame || 'wowt'}\nptr_build=${merged.ptrBuild?.ptr || ''}\nnew_instances=${ids('newInstances')}\nnew_beta_instances=${ids('newBetaInstances')}\nwent_live=${ids('wentLive')}\nseason_started=${!!st?.started}\nseason_zone=${st?.started ? st.zone : ''}\n`);
   if (env.GITHUB_STEP_SUMMARY) fs.appendFileSync(env.GITHUB_STEP_SUMMARY, `## Season watch\n\n${old ? ch.map(c => `- ${c.title}`).join('\n') || 'No change.' : 'Baseline recorded.'}\n\n` +
     '```json\n' + JSON.stringify(merged, null, 1) + '\n```\n' + (errors.length ? `\nFailed checks: ${errors.join(' · ')}\n` : ''));
 }

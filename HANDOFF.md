@@ -970,3 +970,14 @@ for minor-patch PTRs like 12.1.7).
   (equipped AND bag lines) is raised first (ilevel=, comment "Name · Voidcore (341)"), so simc's baseline and every later step see it;
   Top Gear also raises items that just became 6/6 through "Upgrades" (voidcore.pools); crafted variants (voidcore.variants); loot drops
   only with Loot source › Upgrades = fully upgraded (voidcore.drops: Hero / Myth maxima). Tests: units + e2e (all three modes).
+
+=== 11 DEC: WATCH READS THE SECOND PTR (wowxptr) ===
+- User report: 12.2 raid testing happened on the PTR, the watch saw nothing. Cause: tools/watch.js read only Blizzard "wowt", which stayed on
+  12.1.7.71238 (the build that went live 2 Dec) while 12.2.0 builds (simc PTR data 71269 -> 71330 -> 71371) were on another product,
+  most likely "wowxptr" (not verifiable from the sandbox: Blizzard / wago blocked).
+- tools/watch.js: ptrBuild reads wowt AND wowxptr; ptr = the newer one (lib/versions.js newestPtr, wowt on a tie), ptrGame = its product,
+  ptrs = both versions. ptrRaids compare the Journal of that build. Outputs ptr_game / ptr_build.
+- watch.yml "Next season in testing": PTR ids drafted with --game $PTR_GAME --build $PTR_BUILD (journal-draft --build now wins over --ptr).
+- season-ptr.json "game" may be "wowxptr": lib/preview.js GAMES (label PTR) -> main.js previewBuild reads that product.
+  Apps older than this change fall back to "wowt" for the preview's game data (wrong build) until they update: a release is needed.
+- Tests: 95 pass (newestPtr, collect with wowxptr newer, preview label).

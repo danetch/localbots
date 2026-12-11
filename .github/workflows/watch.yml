@@ -45,6 +45,8 @@ jobs:
         if: steps.w.outputs.new_instances != '' || steps.w.outputs.new_beta_instances != ''
         env:
           PTR_IDS: ${{ steps.w.outputs.new_instances }}
+          PTR_GAME: ${{ steps.w.outputs.ptr_game }}
+          PTR_BUILD: ${{ steps.w.outputs.ptr_build }}
           BETA_IDS: ${{ steps.w.outputs.new_beta_instances }}
         run: |
           set -e
@@ -59,11 +61,13 @@ jobs:
             fi
           else git checkout -B season-next origin/main; fi
           : > todo.md
-          for pair in "wowt:$PTR_IDS" "wow_beta:$BETA_IDS"; do
+          # PTR instances were read on the watch's PTR build (wowt or wowxptr, the newer one): drafts use that exact build
+          for pair in "${PTR_GAME:-wowt}:$PTR_IDS" "wow_beta:$BETA_IDS"; do
             game=${pair%%:*}; ids=${pair#*:}; [ -n "$ids" ] || continue
             flag=$([ "$game" = wow_beta ] && echo --beta || echo --ptr)
-            node tools/journal-draft.js --instance "$ids" $flag || echo "::warning::no fight drafts for $game instance(s) $ids"
-            node tools/season-draft.js --instances "$ids" --game "$game" | tee -a todo.md || echo "::warning::season draft failed for $game instance(s) $ids"
+            bld=$([ "$game" != wow_beta ] && [ -n "$PTR_BUILD" ] && echo "--build $PTR_BUILD" || true)
+            node tools/journal-draft.js --instance "$ids" $flag $bld || echo "::warning::no fight drafts for $game instance(s) $ids"
+            node tools/season-draft.js --instances "$ids" --game "$game" $bld | tee -a todo.md || echo "::warning::season draft failed for $game instance(s) $ids"
           done
           node tools/make-data.js
           npm install --no-audit --no-fund

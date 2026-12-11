@@ -41,7 +41,7 @@ const settingsFile = () => path.join(app.getPath('userData'), 'settings.json');
 const loadSettings = () => { try { return JSON.parse(fs.readFileSync(settingsFile(), 'utf8')); } catch { return {}; } };
 const saveSettings = s => fs.writeFileSync(settingsFile(), JSON.stringify(s, null, 2));
 // Season preview (PTR / beta) mode, the Live/PTR switch in the header: simc runs with ptr=1, game data comes from the preview build
-// (wago "wowt" PTR or "wow_beta", season-ptr.json "game"; simc *_ptr.inc tables) into separate files (loot-ptr.json, items-ptr.json,
+// (wago "wowt" / "wowxptr" PTR or "wow_beta", season-ptr.json "game"; simc *_ptr.inc tables) into separate files (loot-ptr.json, items-ptr.json,
 // enhance-ptr.json), season-ptr.json / progression-ptr.json / crafted-ptr.json are used, and fights marked "ptr": true are listed.
 // Only possible while the repo publishes season-ptr.json for a season that is not live yet (lib/preview.js).
 const previewLib = require('./lib/preview');
@@ -970,7 +970,7 @@ ipcMain.handle('loot:info', () => {
 const versionsLib = require('./lib/versions');
 const gameBuild = async p => versionsLib.of(await versionsLib.product(u => download(u, 'game version', 15000), p), loadSettings().region);
 const liveBuild = () => gameBuild('wow');
-// Season preview: latest build of the preview game (PTR "wowt" or beta "wow_beta", from season-ptr.json)
+// Season preview: latest build of the preview game (PTR "wowt" / "wowxptr" or beta "wow_beta", from season-ptr.json)
 const previewBuild = () => gameBuild(previewState().game);
 // Does the loot data need a refresh? -> { reason } | null. No data, data made for an older patch, or older than 14 days.
 ipcMain.handle('loot:status', async (_e, why) => {

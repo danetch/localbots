@@ -471,12 +471,20 @@ test('watch: collect reads every source (mocked network)', async () => {
     : [{ type: 'dir', name: 'Core' }, { type: 'dir', name: 'TheVenomousAbyss' }, { type: 'file', name: 'README.md' }];
   const r = await W.collect({ f, gh, env: {} });
   assert.deepStrictEqual(r.errors, []);
-  assert.deepStrictEqual(r.values, { ptrBuild: { live: '12.1.5.1', ptr: '12.2.0.5', beta: null, source: 'blizzard' }, liveRegions: { us: '12.1.5.1', eu: '12.1.5.1' }, ptrRaids: { build: '12.2.0.5', extra: { 2: 'B' } }, betaRaids: null, liveRaids: {}, liveSince: {},
+  assert.deepStrictEqual(r.values, { ptrBuild: { live: '12.1.5.1', ptr: '12.2.0.5', ptrGame: 'wowt', ptrs: { wowt: '12.2.0.5' }, beta: null, source: 'blizzard' }, liveRegions: { us: '12.1.5.1', eu: '12.1.5.1' }, ptrRaids: { build: '12.2.0.5', extra: { 2: 'B' } }, betaRaids: null, liveRaids: {}, liveSince: {},
     bigwigs: ['TheVenomousAbyss'], simc: { branch: 'midnight', live: '12.1.5.1', ptr: '12.2.0.5', profiles: ['MID2'] } });
   // instance 3 was on the PTR last time and is live now
   const f2 = async u => /JournalInstance\/csv\?build/.test(u) ? res('ID,Name_lang\n1,A\n2,B\n3,C\n') : /JournalInstance/.test(u) ? res('ID,Name_lang\n1,A\n3,C\n') : f(u);
   const r2 = await W.collect({ f: f2, gh, env: {}, old: { ptrRaids: { extra: { 3: 'C', 2: 'B' } } } });
   assert.deepStrictEqual(r2.values.liveRaids, { 3: 'C' });
+  // next patch on the second PTR (wowxptr) while wowt stays on the live build (12.2.0, Dec 2026): the newer PTR is read
+  const f3 = async u => /products\/wowt\//.test(u) ? res(bz('12.1.5.1')) : /products\/wowxptr\//.test(u) ? res(bz('12.2.0.9'))
+    : /JournalInstance\/csv\?build=12\.2\.0\.9/.test(u) ? res('ID,Name_lang\n1,A\n4,New Raid\n') : f(u);
+  const r3 = await W.collect({ f: f3, gh, env: {} });
+  assert.deepStrictEqual(r3.values.ptrBuild, { live: '12.1.5.1', ptr: '12.2.0.9', ptrGame: 'wowxptr', ptrs: { wowt: '12.1.5.1', wowxptr: '12.2.0.9' }, beta: null, source: 'blizzard' });
+  assert.deepStrictEqual(r3.values.ptrRaids, { build: '12.2.0.9', extra: { 4: 'New Raid' } });
+  const c3 = W.changes({ ptrBuild: { live: '12.1.5.1', ptr: '12.1.5.1' }, ptrRaids: { build: '12.1.5.1', extra: {} } }, r3.values);
+  assert.deepStrictEqual(c3.map(c => c.key), ['ptrBuild', 'ptrRaids']); assert.deepStrictEqual(c3[1].newInstances, ['4']); assert.match(c3[0].body, /wowxptr/);
 });
 
 test('watch: beta instances and instances going live', () => {
@@ -502,6 +510,10 @@ test('versions: Blizzard version table per region, wago fallback, export region 
   const exp = '# SimC Addon 12.1.5-01\n# WoW 12.1.5.70575, TOC 120105\nwarlock="Lofo"\nregion=eu\nserver=hyjal\n';
   assert.deepStrictEqual([V.regionOf(exp), V.exportVersion(exp)], ['eu', '12.1.5.70575']);
   assert.ok(V.cmp('12.1.7.100', '12.1.5.70575') > 0 && V.cmp('12.1.5.70391', '12.1.5.70575') < 0);
+  assert.strictEqual(V.newestPtr({ wowt: '12.1.7.71238', wowxptr: '12.2.0.71371' }), 'wowxptr');
+  assert.strictEqual(V.newestPtr({ wowt: '12.2.0.5', wowxptr: '12.1.0.1' }), 'wowt');
+  assert.strictEqual(V.newestPtr({ wowt: '12.2.0.5', wowxptr: '12.2.0.5' }), 'wowt');
+  assert.strictEqual(V.newestPtr({}), null);
 });
 
 test('watch: season start = previewed raid live + Warcraft Logs kills since then', async () => {

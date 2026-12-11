@@ -2,7 +2,7 @@
 // Next season in testing: writes data/season-ptr.json, progression-ptr.json, crafted-ptr.json from new Adventure Guide instances of the
 // PTR or beta (lib/season.js draft). Only RAIDS count (Map.InstanceType 2); other instances (dungeons, delves) are ignored. When a preview
 // already exists, the new raid(s) are added to it. Needs wago.tools (GitHub Actions or a PC; blocked in the Claude sandbox).
-//   node tools/season-draft.js --instances 1310,1311 [--game wowt|wow_beta] [--build 12.2.0.x]
+//   node tools/season-draft.js --instances 1310,1311 [--game wowt|wowxptr|wow_beta] [--build 12.2.0.x]
 // Prints the to-do list; exit code 0 also when nothing was written (no raid among the instances).
 const fs = require('fs'), path = require('path'), { readTable, trackGroups } = require('../lib/loot'), seasonLib = require('../lib/season');
 const arg = k => { const i = process.argv.indexOf('--' + k); return i > 0 ? process.argv[i + 1] : null; };

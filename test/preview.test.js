@@ -19,6 +19,7 @@ test('preview: available for a season that is not live, PTR by default, beta on 
   st = P.status(live, { ...next, game: 'wow_beta' }, { ptr: true });
   assert.deepStrictEqual([st.game, st.label], ['wow_beta', 'Beta']);
   assert.strictEqual(P.status(live, { ...next, game: 'nonsense' }).game, 'wowt');
+  assert.deepStrictEqual([P.status(live, { ...next, game: 'wowxptr' }).game, P.status(live, { ...next, game: 'wowxptr' }).label], ['wowxptr', 'PTR']);
 });
 
 test('preview: the previewed season went live -> back to Live', () => {
