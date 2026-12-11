@@ -1,0 +1,54 @@
+{
+ "notes": "Season and expansion settings. Shipped with the app and refreshed from the GitHub repo at startup; not meant to be edited by hand (your editable copies of progression.json / crafted.json are only used while they belong to this season).",
+ "expansion": {
+  "name": "Midnight",
+  "qualityRanks": 2,
+  "qualityRanksNote": "Crafted enchants and gems of the current expansion have exactly this many quality ranks (Midnight 2; The War Within and Dragonflight 3). Used to tell this expansion's enchants and gems from older ones in simc's data."
+ },
+ "season": {
+  "id": "MID3",
+  "name": "Midnight Season 3",
+  "tierSet": "MID3",
+  "upgradeTracks": {
+   "628": "champion",
+   "629": "hero",
+   "630": "myth"
+  },
+  "craftedIlvl": 331,
+  "journalTier": "Current Season",
+  "raids": [
+   "The Worldcore",
+   "The Gearhold"
+  ],
+  "sources": {
+   "warcraftLogsZone": null,
+   "lorrgsZones": [],
+   "bigwigs": []
+  },
+  "raidBosses": {
+   "The Worldcore": [
+    "Azhemoth",
+    "Keth'rezar, Oblivion's Grasp",
+    "Forgewatcher Eccutus",
+    "Vixilath",
+    "Gemellus Prime",
+    "The Oracle",
+    "Echo of Archaedas",
+    "Xal'atath"
+   ],
+   "The Gearhold": [
+    "Noctinaxx"
+   ]
+  }
+ },
+ "game": "wowxptr",
+ "todo": [
+  "season.tierSet: guessed \"MID3\" (simc profiles folder not found yet)",
+  "season.upgradeTracks: from the new raid's drops (628 champion, 629 hero, 630 myth): check",
+  "season.sources: Warcraft Logs zone, Lorrgs zones and BigWigs folders (watch issues tell when they exist)",
+  "season.craftedIlvl (331) and crafted-ptr.json (embellishments, ilvl): copied from the live season",
+  "progression-ptr.json tracks champion, hero, myth: item levels not found in simc's PTR data (copied from the live season)",
+  "progression-ptr.json: rank of each source (raid difficulty, M+ keys, Great Vault…) copied from the live season",
+  "progression-ptr.json bossOverrides: per-boss rank of The Worldcore, The Gearhold (all at the source's default rank)"
+ ]
+}

@@ -1,10 +1,13 @@
 {
- "generated": "2026-11-18T14:37:49.549Z",
+ "generated": "2026-12-11T08:26:53.975Z",
  "minApp": "0.5.0",
  "files": {
   "season.json": "b61af48f1de355b04ad8c7e7adf7999ea40eafce77ec53ea7d79cbf2ff28d3d3",
   "progression.json": "e08a8a28ac7277dc53be6f275fc3c0242a7d050051b3ed94204244f6d1f4bb49",
   "crafted.json": "b16dadad7871664c0822dc3f9e1abb47dc06238bd37b75ebd877659db3da5689",
+  "season-ptr.json": "7003b883d63d41493e4b85021cf2a86c1caa1e472c587dfc06661b3886c3163c",
+  "progression-ptr.json": "f6cfc96cff8464c26862f8ce27751fe256cc47ddde541416b50f312352fbe81b",
+  "crafted-ptr.json": "3622a578f4e78f651348ab476b7f1ce3edab883d143d18b7b6d0f30b8388b55d",
   "fights/coiledaltar.json": "f98a2cd93c253482c4e539f293170c87f71bc9c816b018c2cb9c5fc63fff636c",
   "fights/explorers.json": "b443551d15ead7a14a09cc40f8a3ddbc6acd9325332f4a2db6dc46254ac8c870",
   "fights/kithix.json": "bca8325812f33fc938303891feebe43f4ab675757dbbb884ff6bc5285d2ca52d",
