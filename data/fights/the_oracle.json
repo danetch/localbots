@@ -1,0 +1,404 @@
+{
+ "id": "the_oracle",
+ "name": "The Oracle",
+ "draft": true,
+ "ptr": true,
+ "source": "Draft from the in-game Adventure Guide (wago.tools build 12.2.0.71371): abilities and suggested types only, no timings yet.",
+ "notes": "Draft: check every mechanic type (\"unknown\" and \"skip\" are not simulated), then fill times with tools/bw-update.js (BigWigs) or real logs. Stage starts are evenly spaced placeholders.",
+ "encounterId": 2906,
+ "defaultDuration": 300,
+ "stages": [
+  {
+   "id": 1,
+   "atPct": 0,
+   "title": "Future Sight: Turalyon"
+  },
+  {
+   "id": 2,
+   "atPct": 33,
+   "title": "Future Sight: Arator"
+  },
+  {
+   "id": 3,
+   "atPct": 67,
+   "title": "Stage Two: Desolation Strikes"
+  }
+ ],
+ "mechanics": {
+  "riftshred": {
+   "label": "Riftshred",
+   "type": "unknown",
+   "spell": 1318075,
+   "stage": 1,
+   "icons": [
+    "important"
+   ],
+   "why": "",
+   "desc": "The Oracle tears open rifts that grow in size until eventually forming a Black Hole. Standing within the rift inflicts N Shadow damage every N sec and reduces its size.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ],
+   "stages": [
+    1,
+    3
+   ]
+  },
+  "black_hole": {
+   "label": "Black Hole",
+   "type": "movement",
+   "spell": 1318111,
+   "stage": 1,
+   "icons": [
+    "deadly"
+   ],
+   "why": "players move",
+   "desc": "A Black Hole erupts from a fully formed rift and pulses N Shadow damage every N sec.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ],
+   "stages": [
+    1,
+    3
+   ]
+  },
+  "devouring_phantasm": {
+   "label": "Devouring Phantasm (adds)",
+   "type": "adds",
+   "stage": 1,
+   "count": 1,
+   "icons": [],
+   "why": "add in the guide",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "count",
+    "health",
+    "duration"
+   ],
+   "stages": [
+    1,
+    3
+   ]
+  },
+  "ravenous_shade": {
+   "label": "Ravenous Shade (adds)",
+   "type": "adds",
+   "stage": 1,
+   "count": 1,
+   "icons": [],
+   "why": "add in the guide",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "count",
+    "health",
+    "duration"
+   ],
+   "stages": [
+    1,
+    3
+   ]
+  },
+  "cosmic_threads": {
+   "label": "Cosmic Threads",
+   "type": "unknown",
+   "spell": 1316609,
+   "stage": 1,
+   "icons": [],
+   "why": "",
+   "desc": "The Oracle weaves strands of cosmic energy around players, inflicting N Shadow damage every N sec to those standing in the effect.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "umbral_collapse": {
+   "label": "Umbral Collapse",
+   "type": "unknown",
+   "spell": 1335113,
+   "stage": 1,
+   "icons": [
+    "magic",
+    "mythic"
+   ],
+   "why": "",
+   "difficulty": "mythic",
+   "desc": "The Oracle swathes players in void, inflicting N Shadow damage every N sec and reducing their movement speed by N% until the effect is removed. Upon removal triggers an Umbral Expulsion.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "umbral_expulsion": {
+   "label": "Umbral Expulsion",
+   "type": "movement",
+   "spell": 1335124,
+   "stage": 1,
+   "icons": [],
+   "why": "players move",
+   "desc": "Inflicts N Shadow damage to players within N yards and knocks them back.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "whispers_of_fate": {
+   "label": "Whispers of Fate",
+   "type": "skip",
+   "spell": 1318264,
+   "stage": 1,
+   "icons": [
+    "healer"
+   ],
+   "why": "raid damage (healers)",
+   "desc": "The Oracle's presence sows fear, inflicting N Shadow damage to all players every N sec.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ],
+   "stages": [
+    1,
+    3
+   ]
+  },
+  "dark_discharge": {
+   "label": "Dark Discharge",
+   "type": "skip",
+   "spell": 1322173,
+   "stage": 1,
+   "icons": [
+    "tank"
+   ],
+   "why": "tank ability",
+   "desc": "The Oracle beams down cosmic energy on his target, inflicting N Shadow damage to players within N yards of their location every N sec for N. Applies Dark Remnants upon removal.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "dark_remnants": {
+   "label": "Dark Remnants",
+   "type": "vulnerable",
+   "multiplier": 1.5,
+   "duration": 15,
+   "spell": 1322183,
+   "stage": 1,
+   "icons": [],
+   "why": "boss takes more damage",
+   "desc": "Damage taken from Dark Discharge increased by N%. This effect stacks.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "calamity_foretold": {
+   "label": "Calamity Foretold",
+   "type": "unknown",
+   "spell": 1322333,
+   "stage": 1,
+   "icons": [],
+   "why": "",
+   "desc": "The Oracle inflicts N Shadow damage to all players every N sec as he shifts reality into his vision of the future.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "annihilation_pulse": {
+   "label": "Annihilation Pulse",
+   "type": "skip",
+   "spell": 1330744,
+   "stage": 1,
+   "icons": [
+    "tank"
+   ],
+   "why": "tank ability",
+   "desc": "If no targets are engaged in melee, The Oracle pulses N Shadow damage to all players.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "turalyon_simulacrum": {
+   "label": "Turalyon Simulacrum (adds)",
+   "type": "adds",
+   "stage": 1,
+   "count": 1,
+   "icons": [],
+   "why": "add in the guide",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "count",
+    "health",
+    "duration"
+   ]
+  },
+  "lightforged_battlemage": {
+   "label": "Lightforged Battlemage (adds)",
+   "type": "adds",
+   "stage": 1,
+   "count": 1,
+   "icons": [],
+   "why": "add in the guide",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "count",
+    "health",
+    "duration"
+   ]
+  },
+  "fervid_warrior": {
+   "label": "Fervid Warrior (adds)",
+   "type": "adds",
+   "stage": 1,
+   "count": 1,
+   "icons": [],
+   "why": "add in the guide",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "count",
+    "health",
+    "duration"
+   ]
+  },
+  "lightforged_construct": {
+   "label": "Lightforged Construct (adds)",
+   "type": "adds",
+   "stage": 1,
+   "count": 1,
+   "icons": [
+    "mythic"
+   ],
+   "why": "add in the guide",
+   "difficulty": "mythic",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "count",
+    "health",
+    "duration"
+   ]
+  },
+  "arator_simulacrum": {
+   "label": "Arator Simulacrum (adds)",
+   "type": "adds",
+   "stage": 2,
+   "count": 1,
+   "icons": [],
+   "why": "add in the guide",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "count",
+    "health",
+    "duration"
+   ]
+  },
+  "loneliness_manifest": {
+   "label": "Loneliness Manifest (adds)",
+   "type": "adds",
+   "stage": 2,
+   "count": 1,
+   "icons": [],
+   "why": "add in the guide",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "count",
+    "health",
+    "duration"
+   ]
+  },
+  "desolation_beam": {
+   "label": "Desolation Beam",
+   "type": "movement",
+   "spell": 1319578,
+   "stage": 3,
+   "icons": [
+    "deadly"
+   ],
+   "why": "players move",
+   "desc": "The Oracle blasts void energy in front of him, inflicting N Shadow damage every N sec to players within the effect.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "mindshatter_assault": {
+   "label": "Mindshatter Assault",
+   "type": "movement",
+   "spell": 1319370,
+   "stage": 3,
+   "icons": [
+    "important"
+   ],
+   "why": "players move",
+   "desc": "The Oracle marks a player. After N, they erupt with void energy, inflicting N Shadow damage split evenly among players within N yards as Void Mist forms at the impact location. Players outside the impact are afflicted with Shattered Mind.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "shattered_mind": {
+   "label": "Shattered Mind",
+   "type": "movement",
+   "spell": 1319387,
+   "stage": 3,
+   "icons": [
+    "deadly"
+   ],
+   "why": "players move",
+   "desc": "Players outside the Mindshatter Assault are disoriented for N.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "void_mist": {
+   "label": "Void Mist",
+   "type": "unknown",
+   "spell": 1319410,
+   "stage": 3,
+   "icons": [],
+   "why": "",
+   "desc": "The Oracle creates a cloud of mist that inflicts N Shadow damage every N sec and silences players within the effect.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  }
+ },
+ "difficulties": {
+  "heroic": {
+   "label": "Normal / Heroic",
+   "times": {},
+   "duration": 282,
+   "durationFrom": "prior: this season's median kill of the other bosses of a raid"
+  },
+  "mythic": {
+   "label": "Mythic",
+   "times": {},
+   "duration": 375,
+   "durationFrom": "prior: this season's median kill of the other bosses of a raid"
+  }
+ }
+}

@@ -1,0 +1,887 @@
+{
+ "id": "xal_atath",
+ "name": "Xal'atath",
+ "draft": true,
+ "ptr": true,
+ "source": "Draft from the in-game Adventure Guide (wago.tools build 12.2.0.71371): abilities and suggested types only, no timings yet.",
+ "notes": "Draft: check every mechanic type (\"unknown\" and \"skip\" are not simulated), then fill times with tools/bw-update.js (BigWigs) or real logs. Stage starts are evenly spaced placeholders.",
+ "encounterId": 2909,
+ "defaultDuration": 300,
+ "stages": [
+  {
+   "id": 1,
+   "atPct": 0,
+   "title": "Stage One: The Harbinger"
+  },
+  {
+   "id": 2,
+   "atPct": 25,
+   "title": "Stage Two: Descent into Darkness"
+  },
+  {
+   "id": 3,
+   "atPct": 50,
+   "title": "Intermission: Twilight's Vengeance"
+  },
+  {
+   "id": 4,
+   "atPct": 75,
+   "title": "Stage Three: Empress of the Eclipse"
+  }
+ ],
+ "mechanics": {
+  "whispers_of_dissension": {
+   "label": "Whispers of Dissension",
+   "type": "unknown",
+   "spell": 1315504,
+   "stage": 1,
+   "icons": [
+    "important"
+   ],
+   "why": "",
+   "desc": "Xal'atath sows doubt among players, creating distrust between them.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "betrayal": {
+   "label": "Betrayal",
+   "type": "movement",
+   "spell": 1321811,
+   "stage": 1,
+   "icons": [
+    "deadly"
+   ],
+   "why": "players move",
+   "desc": "Contact between dissenting players results in bloodshed.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "psychic_torment": {
+   "label": "Psychic Torment",
+   "type": "unknown",
+   "spell": 1315496,
+   "stage": 1,
+   "icons": [
+    "important"
+   ],
+   "why": "",
+   "desc": "Upon reaching 100 energy, Xal'atath infiltrates the minds of all players, inflicting N Shadow damage as they become Tormented.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "tormented": {
+   "label": "Tormented",
+   "type": "movement",
+   "spell": 1315502,
+   "stage": 1,
+   "icons": [
+    "deadly"
+   ],
+   "why": "players move",
+   "desc": "The player becomes trapped inside their own mind for up to N before they are lost forever.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "nightmares": {
+   "label": "Nightmares",
+   "type": "unknown",
+   "spell": 1322306,
+   "stage": 1,
+   "icons": [],
+   "why": "",
+   "desc": "Sinister apparitions haunt the Tormented relentlessly. Face your fears to escape.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "mind_rend": {
+   "label": "Mind Rend",
+   "type": "unknown",
+   "spell": 1335355,
+   "stage": 1,
+   "icons": [
+    "heroic"
+   ],
+   "why": "",
+   "difficulty": "heroic+",
+   "desc": "Xal'atath rives the nightmare realm, inflicting N Shadow damage to any players ripped apart.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "sinister_form": {
+   "label": "Sinister Form",
+   "type": "unknown",
+   "spell": 1335366,
+   "stage": 1,
+   "icons": [
+    "mythic"
+   ],
+   "why": "",
+   "difficulty": "mythic",
+   "desc": "Now it's personal.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "sinister_mask": {
+   "label": "Sinister Mask",
+   "type": "unknown",
+   "spell": 1335363,
+   "stage": 1,
+   "icons": [
+    "dps"
+   ],
+   "why": "",
+   "desc": "Xal'atath veils herself in darkness, absorbing N damage for N. The shield bursts upon expiration, inflicting what remains as Shadow damage.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "sinister_hand": {
+   "label": "Sinister Hand",
+   "type": "skip",
+   "spell": 1335365,
+   "stage": 1,
+   "icons": [
+    "tank"
+   ],
+   "why": "tank ability",
+   "desc": "Xal'atath summons wicked meteors that inflict N Shadow damage within N yards. If no player is struck, the impact inflicts N Shadow damage.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "sinister_cloak": {
+   "label": "Sinister Cloak",
+   "type": "skip",
+   "spell": 1335362,
+   "stage": 1,
+   "icons": [
+    "healer"
+   ],
+   "why": "raid damage (healers)",
+   "desc": "Xal'atath shrouds players in suffocating shadows, absorbing their next N healing received.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "false_promises": {
+   "label": "False Promises",
+   "type": "unknown",
+   "spell": 1315507,
+   "stage": 1,
+   "icons": [],
+   "why": "",
+   "desc": "Xal'atath channels sinister energies, inflicting N Shadow damage to all players every N sec for N. Projections of Xal'atath appear to cast a series of Entrap. Do they tell the truth?",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "entrap": {
+   "label": "Entrap",
+   "type": "unknown",
+   "spell": 1321531,
+   "stage": 1,
+   "icons": [],
+   "why": "",
+   "desc": "The projection of Xal'atath unleashes a blast of darkness, inflicting N Shadow damage to players struck and reducing their movement speed by N% for N.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "two_faced": {
+   "label": "Two-Faced",
+   "type": "unknown",
+   "spell": 1335325,
+   "stage": 1,
+   "icons": [
+    "heroic"
+   ],
+   "why": "",
+   "difficulty": "heroic+",
+   "desc": "Different faces to different people.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "paltering": {
+   "label": "Paltering",
+   "type": "unknown",
+   "spell": 1335326,
+   "stage": 1,
+   "icons": [
+    "mythic"
+   ],
+   "why": "",
+   "difficulty": "mythic",
+   "desc": "Truths and lies blend together.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "eyes_of_midnight": {
+   "label": "Eyes of Midnight",
+   "type": "movement",
+   "spell": 1315516,
+   "stage": 1,
+   "icons": [],
+   "why": "players move",
+   "desc": "Xal'atath deploys the cosmic orbs from her shoulders.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "barrage": {
+   "label": "Barrage",
+   "type": "skip",
+   "spell": 1332490,
+   "stage": 1,
+   "icons": [
+    "healer"
+   ],
+   "why": "raid damage (healers)",
+   "desc": "The Eyes of Midnight rapid-fire void missiles at all players, inflicting N Cosmic damage with each blast.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "plummet": {
+   "label": "Plummet",
+   "type": "movement",
+   "spell": 1332589,
+   "stage": 1,
+   "icons": [],
+   "why": "players move",
+   "desc": "The Eyes of Midnight crash down upon two players, inflicting N Cosmic damage and spreading applications of Pulverized among players struck by each impact.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "pulverized": {
+   "label": "Pulverized",
+   "type": "movement",
+   "spell": 1332588,
+   "stage": 1,
+   "icons": [],
+   "why": "players move",
+   "desc": "Crushing wounds inflict N Cosmic damage every N sec for N. This effect stacks. Increases damage taken from Plummet by N%.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "swarm": {
+   "label": "Swarm",
+   "type": "unknown",
+   "spell": 1321384,
+   "stage": 1,
+   "icons": [],
+   "why": "",
+   "desc": "The Eyes of Midnight open into dark portals, unleashing hordes of void creatures that inflict N Cosmic damage to any players in their path.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "scar": {
+   "label": "Scar",
+   "type": "movement",
+   "spell": 1333768,
+   "stage": 1,
+   "icons": [],
+   "why": "players move",
+   "desc": "The dimensional rift brands the ground, inflicting N Cosmic damage every N sec to players within it.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "blade_of_the_black_empire": {
+   "label": "Blade of the Black Empire",
+   "type": "skip",
+   "spell": 1315514,
+   "stage": 1,
+   "icons": [
+    "tank"
+   ],
+   "why": "tank ability",
+   "desc": "Xal'atath eviscerates her current target, inflicting N Physical damage plus all damage harvested by Hungering Strikes. The brutal wound absorbs N healing and increases damage taken from Hungering Strikes by N% for N.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "hungering_strikes": {
+   "label": "Hungering Strikes",
+   "type": "skip",
+   "spell": 1319847,
+   "stage": 1,
+   "icons": [
+    "tank"
+   ],
+   "why": "tank ability",
+   "desc": "Xal'atath's melee attacks inflict an additional N Shadow damage. The dagger feasts on its host, accumulating N% of unmitigated Shadow damage.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "supremacy": {
+   "label": "Supremacy",
+   "type": "skip",
+   "spell": 1315524,
+   "stage": 1,
+   "icons": [
+    "healer"
+   ],
+   "why": "raid damage (healers)",
+   "desc": "Xal'atath's high presence inflicts N Shadow damage to all players every N sec.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "one_with_the_worldsoul": {
+   "label": "One With the Worldsoul",
+   "type": "movement",
+   "spell": 1315588,
+   "stage": 2,
+   "icons": [
+    "deadly"
+   ],
+   "why": "players move",
+   "desc": "Xal'atath siphons energy from the Worldsoul to feed her ascension.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "horizon_s_gates": {
+   "label": "Horizon's Gates",
+   "type": "unknown",
+   "spell": 1315583,
+   "stage": 2,
+   "icons": [
+    "important"
+   ],
+   "why": "",
+   "desc": "The Eyes of Midnight transfigure into gateways to the darkness within.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "dark_recollections": {
+   "label": "Dark Recollections (adds)",
+   "type": "adds",
+   "stage": 2,
+   "count": 1,
+   "icons": [],
+   "why": "add in the guide",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "count",
+    "health",
+    "duration"
+   ]
+  },
+  "dark_eternities": {
+   "label": "Dark Eternities",
+   "type": "unknown",
+   "spell": 1315570,
+   "stage": 2,
+   "icons": [],
+   "why": "",
+   "desc": "The darkness has become their reality. Who are you to say otherwise?",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "alleria_windrunner": {
+   "label": "Alleria Windrunner (adds)",
+   "type": "adds",
+   "stage": 2,
+   "count": 1,
+   "icons": [],
+   "why": "add in the guide",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "count",
+    "health",
+    "duration"
+   ],
+   "stages": [
+    2,
+    3
+   ]
+  },
+  "high_exarch_turalyon": {
+   "label": "High Exarch Turalyon (adds)",
+   "type": "adds",
+   "stage": 2,
+   "count": 1,
+   "icons": [],
+   "why": "add in the guide",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "count",
+    "health",
+    "duration"
+   ],
+   "stages": [
+    2,
+    3
+   ]
+  },
+  "spacetime_dilation": {
+   "label": "Spacetime Dilation",
+   "type": "skip",
+   "spell": 1315586,
+   "stage": 2,
+   "icons": [
+    "healer"
+   ],
+   "why": "raid damage (healers)",
+   "desc": "Time is accelerated inside the Eyes of Midnight, inflicting Cosmic damage every N sec and increasing haste by N%.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "twilight_execution": {
+   "label": "Twilight Execution",
+   "type": "unknown",
+   "spell": 1315619,
+   "stage": 3,
+   "icons": [
+    "important"
+   ],
+   "why": "",
+   "desc": "Xal'atath struggles to escape, inflicting Shadow damage to all players every 2 sec as she weakens Arator's grip.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "xal_atath_unleashed": {
+   "label": "Xal'atath Unleashed",
+   "type": "movement",
+   "spell": 1329253,
+   "stage": 3,
+   "icons": [
+    "deadly"
+   ],
+   "why": "players move",
+   "desc": "Xal'atath erupts with unstoppable rage. You were not enough.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "arator": {
+   "label": "Arator (adds)",
+   "type": "adds",
+   "stage": 3,
+   "count": 1,
+   "icons": [],
+   "why": "add in the guide",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "count",
+    "health",
+    "duration"
+   ]
+  },
+  "ascension": {
+   "label": "Ascension",
+   "type": "unknown",
+   "spell": 1315626,
+   "stage": 4,
+   "icons": [
+    "important"
+   ],
+   "why": "",
+   "desc": "Xal'atath draws upon the Worldsoul's energy and her own unbreakable will to constellate astronomic power, igniting in a brilliant eruption as she ascends to her final form.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "devour_the_worldsoul": {
+   "label": "Devour the Worldsoul",
+   "type": "movement",
+   "spell": 1315643,
+   "stage": 4,
+   "icons": [
+    "important"
+   ],
+   "why": "players move",
+   "desc": "Upon reaching 100 energy, Xal'atath siphons power from Azeroth to fire in a cataclysmic beam, razing everything in her sights.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "midnight_eclipse": {
+   "label": "Midnight Eclipse",
+   "type": "movement",
+   "spell": 1315644,
+   "stage": 4,
+   "icons": [
+    "deadly"
+   ],
+   "why": "players move",
+   "desc": "Tides of oblivion eclipse the arena in the beam's wake, devouring any player forsaken within.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "march_of_the_eclipse": {
+   "label": "March of the Eclipse",
+   "type": "movement",
+   "spell": 1315645,
+   "stage": 4,
+   "icons": [
+    "deadly"
+   ],
+   "why": "players move",
+   "desc": "Xal'atath animates the Midnight Eclipse, raising it into an army of void creatures that march forth and slaughter anyone in their path.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "crescent_of_light": {
+   "label": "Crescent of Light",
+   "type": "movement",
+   "spell": 1315646,
+   "stage": 4,
+   "icons": [
+    "important"
+   ],
+   "why": "players move",
+   "desc": "The family conjures a bastion of light, halting the Midnight Eclipse at the last moment. Survivors within the Crescent of Light become Emboldened and gain a charge of Deliverance.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "emboldened": {
+   "label": "Emboldened",
+   "type": "unknown",
+   "spell": 1315647,
+   "stage": 4,
+   "icons": [],
+   "why": "",
+   "desc": "Drive back the darkness. Gain N% increased damage done. This effect stacks.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "deliverance": {
+   "label": "Deliverance",
+   "type": "unknown",
+   "spell": 1315648,
+   "stage": 4,
+   "icons": [],
+   "why": "",
+   "desc": "Call down a pillar of light at a targeted location, exterminating creatures within the March of the Eclipse.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "might_of_the_worldsoul": {
+   "label": "Might of the Worldsoul",
+   "type": "unknown",
+   "spell": 1329981,
+   "stage": 4,
+   "icons": [],
+   "why": "",
+   "desc": "The Worldsoul's energy empowers Xal'atath, increasing her damage done by N%. This effect stacks.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "maw_of_infinity": {
+   "label": "Maw of Infinity",
+   "type": "movement",
+   "spell": 1315632,
+   "stage": 4,
+   "icons": [
+    "deadly"
+   ],
+   "why": "players move",
+   "desc": "Xal'atath enshrouds in her cape and collapses into a black hole, inflicting N Cosmic damage to all players every N sec for N. Any players who cross her event horizon are brutally devoured.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "shreds_of_infinity": {
+   "label": "Shreds of Infinity",
+   "type": "movement",
+   "spell": 1328956,
+   "stage": 4,
+   "icons": [],
+   "why": "players move",
+   "desc": "Streaks of stellar material are drawn into the singularity, expanding the event horizon and granting a shield absorbing the next N damage. Upon interception by a player, the streaks instead inflict N Cosmic damage every N sec. These effects stack.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "fracture_the_cosmos": {
+   "label": "Fracture the Cosmos",
+   "type": "movement",
+   "spell": 1315637,
+   "stage": 4,
+   "icons": [
+    "deadly"
+   ],
+   "why": "players move",
+   "desc": "Xal'atath rends the very fabric of reality, inflicting N Cosmic damage to any players struck by the fissures.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "galaxy_s_cloak": {
+   "label": "Galaxy's Cloak",
+   "type": "unknown",
+   "spell": 1315628,
+   "stage": 4,
+   "icons": [],
+   "why": "",
+   "desc": "Xal'atath whirls her cape, inflicting N Cosmic damage within N yards of all players as Forgotten Stars are left behind.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "forgotten_stars": {
+   "label": "Forgotten Stars",
+   "type": "unknown",
+   "spell": 1315629,
+   "stage": 4,
+   "icons": [],
+   "why": "",
+   "desc": "Dying stars orbit players for up to N before going Supernova. Stars are instead destroyed upon impact with each other.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "supernova": {
+   "label": "Supernova",
+   "type": "unknown",
+   "spell": 1320523,
+   "stage": 4,
+   "icons": [],
+   "why": "",
+   "desc": "The star detonates upon expiration, inflicting N Cosmic damage to the orbited player.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "forgotten_suns": {
+   "label": "Forgotten Suns",
+   "type": "unknown",
+   "spell": 1329974,
+   "stage": 4,
+   "icons": [
+    "heroic"
+   ],
+   "why": "",
+   "difficulty": "heroic+",
+   "desc": "Burning suns orbit players for up to N before going Supernova. Suns are instead destroyed upon impact with each other. Impact with Forgotten Stars triggers a Fusion Nova.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "fusion_nova": {
+   "label": "Fusion Nova",
+   "type": "movement",
+   "spell": 1329962,
+   "stage": 4,
+   "icons": [
+    "deadly"
+   ],
+   "why": "players move",
+   "desc": "The violent collision of light and dark inflicts N Twilight damage to the orbited players.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "supernova_2": {
+   "label": "Supernova",
+   "type": "movement",
+   "spell": 1329976,
+   "stage": 4,
+   "icons": [
+    "deadly"
+   ],
+   "why": "players move",
+   "desc": "The sun detonates upon expiration, inflicting N Radiant damage to the orbited player.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "heavenfall": {
+   "label": "Heavenfall",
+   "type": "skip",
+   "spell": 1315638,
+   "stage": 4,
+   "icons": [
+    "tank"
+   ],
+   "why": "tank ability",
+   "desc": "Xal'atath opens the sky and calls down a galactic beam on her current target for N, inflicting N Cosmic damage on impact and N Cosmic damage every N sec. The cataclysmic force radiates waves through space-time, inflicting up to N Cosmic damage to all players every N sec, reduced based on distance.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "heavenstruck": {
+   "label": "Heavenstruck",
+   "type": "unknown",
+   "spell": 1323912,
+   "stage": 4,
+   "icons": [],
+   "why": "",
+   "desc": "Razed by powers above, increasing damage taken from Heavenfall by N% for N.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "armageddon": {
+   "label": "Armageddon",
+   "type": "skip",
+   "spell": 1315639,
+   "stage": 4,
+   "icons": [
+    "tank"
+   ],
+   "why": "tank ability",
+   "desc": "Xal'atath hurls an unending barrage of asteroids at her current target, inflicting N Physical damage and N Cosmic damage with every impact.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "azeroth_weeps": {
+   "label": "Azeroth Weeps",
+   "type": "skip",
+   "spell": 1315642,
+   "stage": 4,
+   "icons": [
+    "healer"
+   ],
+   "why": "raid damage (healers)",
+   "desc": "The cries of a doomed Worldsoul inflict N Fire damage to all players every N sec.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  }
+ },
+ "difficulties": {
+  "heroic": {
+   "label": "Normal / Heroic",
+   "times": {},
+   "duration": 480,
+   "durationFrom": "prior: this season's median kill of the last two bosses of a raid"
+  },
+  "mythic": {
+   "label": "Mythic",
+   "times": {},
+   "duration": 607,
+   "durationFrom": "prior: this season's median kill of the last two bosses of a raid"
+  }
+ }
+}

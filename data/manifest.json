@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-11T08:26:53.975Z",
+ "generated": "2026-12-11T08:38:56.068Z",
  "minApp": "0.5.0",
  "files": {
   "season.json": "b61af48f1de355b04ad8c7e7adf7999ea40eafce77ec53ea7d79cbf2ff28d3d3",
@@ -8,15 +8,24 @@
   "season-ptr.json": "7003b883d63d41493e4b85021cf2a86c1caa1e472c587dfc06661b3886c3163c",
   "progression-ptr.json": "f6cfc96cff8464c26862f8ce27751fe256cc47ddde541416b50f312352fbe81b",
   "crafted-ptr.json": "3622a578f4e78f651348ab476b7f1ce3edab883d143d18b7b6d0f30b8388b55d",
+  "fights/azhemoth.json": "2850beeb17e164cea7d3635126ed3d572890675132f092618dd741a80b40f07f",
   "fights/coiledaltar.json": "f98a2cd93c253482c4e539f293170c87f71bc9c816b018c2cb9c5fc63fff636c",
+  "fights/echo_of_archaedas.json": "241df92cfd37477ad109a61d7c399a293b081a8e1f77a35fbb0ae01d2a1e7881",
   "fights/explorers.json": "b443551d15ead7a14a09cc40f8a3ddbc6acd9325332f4a2db6dc46254ac8c870",
+  "fights/forgewatcher_eccutus.json": "4c64200940691a341841a9967da56d73f22db8e04abe72532162aef830746062",
+  "fights/gemellus_prime.json": "dffe7ded6d2a3d92e753da7ec5f8262a454ff8f258b12271cc409faf3a0c3903",
+  "fights/keth_rezar_oblivion_s_grasp.json": "a9658b1e81f62490712e0237eb5619b0c1c39dd54879cbc43741e99964c258f2",
   "fights/kithix.json": "bca8325812f33fc938303891feebe43f4ab675757dbbb884ff6bc5285d2ca52d",
   "fights/nekzali.json": "a8ca53599fb815cd9ba28080878bf47ebde31b007efb65a388e1af44b9c6b98e",
+  "fights/noctinaxx.json": "37ec45ec432f97890a6c54a03d38b4a13cfec8df6fc7f526c9943733405faa78",
   "fights/nymrissa.json": "2597e9a976f763a958e96fba4a96d3f92ca38269ba00cc576a2de6ddd0f5b330",
   "fights/sentinels.json": "53b742de4ffe39998476193566a3ada868400d45852a5e35b31551c979a3d3a8",
   "fights/sszorak.json": "bb16ecd8fe2e3c10205f3159c9130c8b459a0c8233e90b59c446aba577187e80",
+  "fights/the_oracle.json": "2da93cbedf8cd748b046bdc2e7ce42c7da7de099b43ba36d6ff6b3c8c7c9a62a",
   "fights/twinfangs.json": "7ed2f21a0007c8aba280cdb5d1807bca2356a0df06c20bf7fca87dcbba329fdc",
   "fights/ulatek.json": "b3253df1528b2f5a8a0f1b81e4b8015a07b51c5f5d7eaa7e9d18a61637b94d9e",
-  "fights/vashnik.json": "d7a2bc4cf63314cac0dcf5f6d1445d15cb4db851157249fabda78c4e742fb9fe"
+  "fights/vashnik.json": "d7a2bc4cf63314cac0dcf5f6d1445d15cb4db851157249fabda78c4e742fb9fe",
+  "fights/vixilath.json": "24cc9f4c95519e7178ce120027c20365dcd5a3c3173b3fe897137e8e5d80c094",
+  "fights/xal_atath.json": "65e3b054d78ba5efb5414c59340e8ef45ba65e5f706fc7cfe8defbf1ef9359ae"
  }
 }

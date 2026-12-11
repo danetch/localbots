@@ -1,0 +1,268 @@
+{
+ "id": "azhemoth",
+ "name": "Azhemoth",
+ "draft": true,
+ "ptr": true,
+ "source": "Draft from the in-game Adventure Guide (wago.tools build 12.2.0.71371): abilities and suggested types only, no timings yet.",
+ "notes": "Draft: check every mechanic type (\"unknown\" and \"skip\" are not simulated), then fill times with tools/bw-update.js (BigWigs) or real logs. Stage starts are evenly spaced placeholders.",
+ "encounterId": 2902,
+ "defaultDuration": 300,
+ "mechanics": {
+  "crystalline_sling": {
+   "label": "Crystalline Sling",
+   "type": "movement",
+   "spell": 1308551,
+   "stage": 1,
+   "icons": [
+    "important"
+   ],
+   "why": "players move",
+   "desc": "The boss hoists Azerite crystals from the ground and launches them towards players, triggering a Crystalline Impact. Upon impact with a wall, the crystal creates a Crystalline Tremor, while impact with another crystal triggers a Crystalline Collision.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "crystalline_impact": {
+   "label": "Crystalline Impact",
+   "type": "movement",
+   "spell": 1310225,
+   "stage": 1,
+   "icons": [],
+   "why": "players move",
+   "desc": "The Azerite crystal inflicts N Fire damage to players upon impact and knocks them back.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "crystalline_tremor": {
+   "label": "Crystalline Tremor",
+   "type": "movement",
+   "spell": 1308609,
+   "stage": 1,
+   "icons": [],
+   "why": "players move",
+   "desc": "The Azerite Crystal crashes to a halt, inflicting up to N Fire damage to all players. Players further from the impact position receive less damage.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "crystalline_collision": {
+   "label": "Crystalline Collision",
+   "type": "movement",
+   "spell": 1310229,
+   "stage": 1,
+   "icons": [
+    "deadly"
+   ],
+   "why": "players move",
+   "desc": "Collision between two Azerite Crystals produces a devastating blast, inflicting N Fire damage to all players.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "explosive_geode": {
+   "label": "Explosive Geode (adds)",
+   "type": "adds",
+   "stage": 1,
+   "count": 1,
+   "icons": [
+    "mythic"
+   ],
+   "why": "add in the guide",
+   "difficulty": "mythic",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "count",
+    "health",
+    "duration"
+   ]
+  },
+  "rupturing_spikes": {
+   "label": "Rupturing Spikes",
+   "type": "movement",
+   "spell": 1310958,
+   "stage": 1,
+   "icons": [
+    "important"
+   ],
+   "why": "players move",
+   "desc": "Azhemoth marks the ground beneath several players, inflicting N Nature damage to them every N sec. After N, a spike erupts at their location, inflicting N Nature damage to players within N yards and leaving behind Fractured Earth.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "fractured_earth": {
+   "label": "Fractured Earth",
+   "type": "unknown",
+   "spell": 1310268,
+   "stage": 1,
+   "icons": [],
+   "why": "",
+   "desc": "The fissures inflict N Nature damage every N sec to players within the effect while slowing them by N%.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "earthfracture_stomp": {
+   "label": "Earthfracture Stomp",
+   "type": "skip",
+   "spell": 1310265,
+   "stage": 1,
+   "icons": [
+    "healer"
+   ],
+   "why": "raid damage (healers)",
+   "desc": "Azhemoth unleashes a massive stomp that inflicts an initial blast of N Nature damage to all players, and an additional N Nature damage every N sec for N. The force of the impact leaves Fractured Earth at Azhemoth's location.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "crystalline_rebound": {
+   "label": "Crystalline Rebound",
+   "type": "unknown",
+   "spell": 1308615,
+   "stage": 1,
+   "icons": [],
+   "why": "",
+   "desc": "Azhemoth recalls all Azerite Crystals back to his location and shatters them, inflicting N Fire damage to all players every N sec.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "bonecrumble_slam": {
+   "label": "Bonecrumble Slam",
+   "type": "skip",
+   "spell": 1313406,
+   "stage": 1,
+   "icons": [
+    "tank"
+   ],
+   "why": "tank ability",
+   "desc": "Azhemoth bashes his current target, inflicting N Physical damage and N Fire damage. The impacted target suffers an additional N% damage taken from Bonecrumble Slam for N.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "unbound_azerite": {
+   "label": "Unbound Azerite (adds)",
+   "type": "adds",
+   "stage": 1,
+   "count": 1,
+   "icons": [],
+   "why": "add in the guide",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "count",
+    "health",
+    "duration"
+   ]
+  },
+  "azerite_shardling": {
+   "label": "Azerite Shardling (adds)",
+   "type": "adds",
+   "stage": 1,
+   "count": 1,
+   "icons": [],
+   "why": "add in the guide",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "count",
+    "health",
+    "duration"
+   ]
+  },
+  "radiant_deluge": {
+   "label": "Radiant Deluge",
+   "type": "movement",
+   "spell": 1327518,
+   "stage": 1,
+   "icons": [],
+   "why": "players move",
+   "desc": "Azhemoth emits orbs of Azerite that inflict N Fire damage on impact with players and an additional N Fire damage every N sec for N.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "shattering_descent": {
+   "label": "Shattering Descent",
+   "type": "movement",
+   "spell": 1311557,
+   "stage": 1,
+   "icons": [
+    "important"
+   ],
+   "why": "players move",
+   "desc": "Azhemoth dives back down to the ground, fracturing Crystallized Crust into Crumbled Azerite. Players caught in the blast suffer N Nature damage on impact and an additional N Nature damage every N sec for N.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "crumbled_azerite": {
+   "label": "Crumbled Azerite",
+   "type": "unknown",
+   "spell": 1315453,
+   "stage": 1,
+   "icons": [],
+   "why": "",
+   "desc": "Shards of the shattered Azerite surge into players, increasing damage and healing done by N% while inflicting N Fire damage to them every N sec.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "aerial_aegis": {
+   "label": "Aerial Aegis",
+   "type": "unknown",
+   "spell": 1311489,
+   "stage": 1,
+   "icons": [],
+   "why": "",
+   "desc": "While in aerial form, Azhemoth takes N reduced damage.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  }
+ },
+ "difficulties": {
+  "heroic": {
+   "label": "Normal / Heroic",
+   "times": {},
+   "duration": 282,
+   "durationFrom": "prior: this season's median kill of the other bosses of a raid"
+  },
+  "mythic": {
+   "label": "Mythic",
+   "times": {},
+   "duration": 375,
+   "durationFrom": "prior: this season's median kill of the other bosses of a raid"
+  }
+ }
+}
