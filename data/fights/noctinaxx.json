@@ -1,0 +1,231 @@
+{
+ "id": "noctinaxx",
+ "name": "Noctinaxx",
+ "draft": true,
+ "ptr": true,
+ "source": "Draft from the in-game Adventure Guide (wago.tools build 12.2.0.71371): abilities and suggested types only, no timings yet.",
+ "notes": "Draft: check every mechanic type (\"unknown\" and \"skip\" are not simulated), then fill times with tools/bw-update.js (BigWigs) or real logs. Stage starts are evenly spaced placeholders.",
+ "encounterId": 2910,
+ "defaultDuration": 300,
+ "mechanics": {
+  "azerite_resonance": {
+   "label": "Azerite Resonance",
+   "type": "unknown",
+   "spell": 1298667,
+   "stage": 1,
+   "icons": [],
+   "why": "",
+   "desc": "Noctinaxx is empowered by Azerite, causing them to inflict N Fire damage to all enemies every N sec.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "shatterfall": {
+   "label": "Shatterfall",
+   "type": "movement",
+   "spell": 1294387,
+   "stage": 1,
+   "icons": [
+    "deadly"
+   ],
+   "why": "players move",
+   "desc": "Noctinaxx slams the ground causing Azerite Crystals to fall and inflicting N Fire damage to players within N yards of their impact.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "azerite_crystal": {
+   "label": "Azerite Crystal (adds)",
+   "type": "adds",
+   "stage": 1,
+   "count": 1,
+   "icons": [],
+   "why": "add in the guide",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "count",
+    "health",
+    "duration"
+   ]
+  },
+  "living_crystal": {
+   "label": "Living Crystal (adds)",
+   "type": "adds",
+   "stage": 1,
+   "count": 1,
+   "icons": [
+    "mythic"
+   ],
+   "why": "add in the guide",
+   "difficulty": "mythic",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "count",
+    "health",
+    "duration"
+   ]
+  },
+  "resonating_screech": {
+   "label": "Resonating Screech",
+   "type": "unknown",
+   "spell": 1294383,
+   "stage": 1,
+   "icons": [
+    "important"
+   ],
+   "why": "",
+   "desc": "Noctinaxx breathes deep, inflicting N Fire damage to all players every N sec as it absorbs nearby energy. Then it lets loose a devastating screech that shatters all Azerite Crystals and inflicts N Fire damage to all players.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "azerite_shards": {
+   "label": "Azerite Shards",
+   "type": "unknown",
+   "spell": 1294385,
+   "stage": 1,
+   "icons": [],
+   "why": "",
+   "desc": "Each Azerite Crystals destroyed by Resonating Screech applies Azerite Shards to all players, inflicting N Fire damage per application every second for N.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "divebomb": {
+   "label": "Divebomb",
+   "type": "unknown",
+   "spell": 1297079,
+   "stage": 1,
+   "icons": [],
+   "why": "",
+   "desc": "Noctinaxx divebombs a target inflicting N Physical damage split between players within N yards of the impact. $?DIFF14|DIFF15|DIFF16[Applies Brittle to any Azerite Crystals struck, unless it strikes 5 or fewer players][Applies Brittle to any Azerite Crystals struck.]",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "brittle": {
+   "label": "Brittle",
+   "type": "vulnerable",
+   "multiplier": 1.5,
+   "duration": 15,
+   "spell": 1294390,
+   "stage": 1,
+   "icons": [
+    "dps"
+   ],
+   "why": "boss takes more damage",
+   "desc": "Brittle Azerite Crystals are vulnerable to damage.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "echo_assault": {
+   "label": "Echo Assault",
+   "type": "unknown",
+   "spell": 1302850,
+   "stage": 1,
+   "icons": [],
+   "why": "",
+   "desc": "Noctinaxx unleashes a soundwave that hits the entire arena, then collapses back inwards. On impact, players explode and inflict N Fire damage to players within N yards.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "malignant_echo": {
+   "label": "Malignant Echo",
+   "type": "movement",
+   "spell": 1323668,
+   "stage": 1,
+   "icons": [
+    "heroic",
+    "deadly"
+   ],
+   "why": "players move",
+   "difficulty": "heroic+",
+   "desc": "Players hit by Echo Assault as it expands have a chance to leave behind Azerite echoes of themselves. As Echo Assault collapses, it causes echoes it hits to explode and inflict N Fire damage to players within N yards.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "sonic_blast": {
+   "label": "Sonic Blast",
+   "type": "skip",
+   "spell": 1323462,
+   "stage": 1,
+   "icons": [
+    "tank"
+   ],
+   "why": "tank ability",
+   "desc": "Noctinaxx launches a sonic wave in a frontal line. $?DIFF14|DIFF15|DIFF16[The blast inflicts N Physical damage to players and applies Discordant Ringing.][The blast inflicts N Physical damage to players.] Additionally, Azerite Crystals struck are rendered Brittle. Damage from Sonic Blast ignores arm",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "discordant_ringing": {
+   "label": "Discordant Ringing",
+   "type": "skip",
+   "spell": 1328963,
+   "stage": 1,
+   "icons": [
+    "tank"
+   ],
+   "why": "tank ability",
+   "desc": "Inflicts N Physical damage every N sec and increases damage taken from Sonic Blast by N% for N. Damage from Discordant Ringing ignores armor. This effect stacks.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "falling_fragments": {
+   "label": "Falling Fragments",
+   "type": "skip",
+   "spell": 1323566,
+   "stage": 1,
+   "icons": [
+    "healer"
+   ],
+   "why": "raid damage (healers)",
+   "desc": "Azerite fragments fall on several players, inflicting N Physical damage every N sec and reducing movement speed by N% for N.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  }
+ },
+ "difficulties": {
+  "heroic": {
+   "label": "Normal / Heroic",
+   "times": {},
+   "duration": 282,
+   "durationFrom": "prior: this season's median kill of the other bosses of a raid"
+  },
+  "mythic": {
+   "label": "Mythic",
+   "times": {},
+   "duration": 375,
+   "durationFrom": "prior: this season's median kill of the other bosses of a raid"
+  }
+ }
+}

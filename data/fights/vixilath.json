@@ -1,0 +1,349 @@
+{
+ "id": "vixilath",
+ "name": "Vixilath",
+ "draft": true,
+ "ptr": true,
+ "source": "Draft from the in-game Adventure Guide (wago.tools build 12.2.0.71371): abilities and suggested types only, no timings yet.",
+ "notes": "Draft: check every mechanic type (\"unknown\" and \"skip\" are not simulated), then fill times with tools/bw-update.js (BigWigs) or real logs. Stage starts are evenly spaced placeholders.",
+ "encounterId": 2905,
+ "defaultDuration": 300,
+ "stages": [
+  {
+   "id": 1,
+   "atPct": 0,
+   "title": "Titanstrike Cannon"
+  },
+  {
+   "id": 2,
+   "atPct": 50,
+   "title": "Munitions Cache"
+  }
+ ],
+ "mechanics": {
+  "omega_beam": {
+   "label": "Omega Beam",
+   "type": "movement",
+   "spell": 1308392,
+   "stage": 1,
+   "icons": [
+    "deadly"
+   ],
+   "why": "players move",
+   "desc": "Upon reaching 100 energy, Vixilath unleashes a world-ending beam from his maw, inflicting N Shadow damage to players in front of him every N sec for N. Each blast additionally inflicts N Shadow damage to all players.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "cosmic_collision": {
+   "label": "Cosmic Collision",
+   "type": "movement",
+   "spell": 1308158,
+   "stage": 1,
+   "icons": [],
+   "why": "players move",
+   "desc": "Vixilath focuses a cosmic star on a player, causing it to crash into them after N. This impact inflicts N Shadow damage split evenly among players within N yards.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "cosmic_miasma": {
+   "label": "Cosmic Miasma",
+   "type": "unknown",
+   "spell": 1308363,
+   "stage": 1,
+   "icons": [
+    "heroic"
+   ],
+   "why": "",
+   "difficulty": "heroic+",
+   "desc": "Cosmic Collisions leave behind a growing patch of darkness, inflicting N Shadow damage to players within every N sec. The maximum size of the patch is reduced by the number of players struck by the Cosmic Collision.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "volatile_detonation": {
+   "label": "Volatile Detonation",
+   "type": "unknown",
+   "spell": 1312103,
+   "stage": 1,
+   "icons": [
+    "important"
+   ],
+   "why": "",
+   "desc": "Munitions erupt when they expire or are struck, inflicting N Fire damage to all players every N sec for N.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "unstable_energy": {
+   "label": "Unstable Energy",
+   "type": "unknown",
+   "spell": 1307616,
+   "stage": 1,
+   "icons": [],
+   "why": "",
+   "desc": "Vixilath roars and causes unstable energy to form around players, inflicting N Shadow damage every N sec for N. Upon expiration, this triggers a Void Eruption.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "void_eruption": {
+   "label": "Void Eruption",
+   "type": "unknown",
+   "spell": 1307630,
+   "stage": 1,
+   "icons": [],
+   "why": "",
+   "desc": "A burst of void energy inflicts N Shadow damage to players within N yards, creating an Umbral Formation.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "umbral_formation": {
+   "label": "Umbral Formation",
+   "type": "skip",
+   "spell": 1307583,
+   "stage": 1,
+   "icons": [
+    "healer"
+   ],
+   "why": "raid damage (healers)",
+   "desc": "Umbral Formations radiate cosmic energy, inflicting N Shadow damage to all players every N sec. Colliding with an Umbral Formation while carrying munitions causes a Volatile Detonation.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "shuddering_tremor": {
+   "label": "Shuddering Tremor",
+   "type": "unknown",
+   "spell": 1327510,
+   "stage": 1,
+   "icons": [
+    "mythic"
+   ],
+   "why": "",
+   "difficulty": "mythic",
+   "desc": "Destroying an Umbral Formation causes a shuddering cosmic quake, inflicting N Shadow damage to all players.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "voidclaw_slam": {
+   "label": "Voidclaw Slam",
+   "type": "skip",
+   "spell": 1307463,
+   "stage": 1,
+   "icons": [
+    "tank"
+   ],
+   "why": "tank ability",
+   "desc": "Vixilath slams his current target, inflicting N Physical damage and N Shadow damage. This strike causes the target to take N% increased damage from Voidclaw Slam for N. Void energy coalesces around the target, creating an Umbral Formation after N.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "cannon_primed": {
+   "label": "Cannon Primed!",
+   "type": "unknown",
+   "spell": 1308560,
+   "stage": 1,
+   "icons": [],
+   "why": "",
+   "desc": "When a Titanstrike Cannon reaches 100 energy, its breech opens and munitions can be deposited.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "colossal_titanshell": {
+   "label": "Colossal Titanshell",
+   "type": "vulnerable",
+   "multiplier": 1.5,
+   "duration": 15,
+   "spell": 1308577,
+   "stage": 1,
+   "icons": [],
+   "why": "boss takes more damage",
+   "desc": "Firing a Colossal Titanshell inflicts N Arcane damage every N sec to targets struck and increases their damage taken by N% for N.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "aegisguard_canister": {
+   "label": "Aegisguard Canister",
+   "type": "unknown",
+   "spell": 1308611,
+   "stage": 1,
+   "icons": [],
+   "why": "",
+   "desc": "Firing an Aegisguard Canister creates a protective dome, reducing damage taken by N% for any players within.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "realmbreaker_round": {
+   "label": "Realmbreaker Round",
+   "type": "movement",
+   "spell": 1308621,
+   "stage": 1,
+   "icons": [],
+   "why": "players move",
+   "desc": "Firing a Realmbreaker Round smashes it into the ground and inflicts N Arcane damage to all players and creatures, knocking them away. Players are afflicted with Destabilize.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "destabilize": {
+   "label": "Destabilize",
+   "type": "unknown",
+   "spell": 1310059,
+   "stage": 1,
+   "icons": [],
+   "why": "",
+   "desc": "Players struck are Destabilized, suffering N Arcane damage every N sec for N. Colliding with an Umbral Formation destroys the formation.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "titanic_resistance": {
+   "label": "Titanic Resistance",
+   "type": "unknown",
+   "spell": 1308923,
+   "stage": 1,
+   "icons": [
+    "heroic"
+   ],
+   "why": "",
+   "difficulty": "heroic+",
+   "desc": "Interacting with a Titanic device causes the player to suffer N Arcane damage every N sec for N. This resistance prevents the player from interacting with Titanic devices any further.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ],
+   "stages": [
+    1,
+    2
+   ]
+  },
+  "heat_vent": {
+   "label": "Heat Vent",
+   "type": "unknown",
+   "spell": 1308563,
+   "stage": 1,
+   "icons": [],
+   "why": "",
+   "desc": "While a Titanstrike Cannon's breech is open, it inflicts N Fire damage to all players every N sec. Depositing munitions properly seals the vent and closes the breech.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "request_munitions": {
+   "label": "Request Munitions",
+   "type": "unknown",
+   "spell": 1308828,
+   "stage": 2,
+   "icons": [],
+   "why": "",
+   "desc": "When a Titanstrike Cannon's vents are open, a player can request different munitions from the cache. Carrying munitions attracts creatures from the Void.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "the_oracle": {
+   "label": "The Oracle (adds)",
+   "type": "adds",
+   "stage": 1,
+   "count": 1,
+   "icons": [
+    "mythic"
+   ],
+   "why": "add in the guide",
+   "difficulty": "mythic",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "count",
+    "health",
+    "duration"
+   ]
+  },
+  "winged_horror": {
+   "label": "Winged Horror (adds)",
+   "type": "adds",
+   "stage": 1,
+   "count": 1,
+   "icons": [
+    "heroic"
+   ],
+   "why": "add in the guide",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "count",
+    "health",
+    "duration"
+   ]
+  },
+  "voidbound_burrower": {
+   "label": "Voidbound Burrower (adds)",
+   "type": "adds",
+   "stage": 1,
+   "count": 1,
+   "icons": [],
+   "why": "add in the guide",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "count",
+    "health",
+    "duration"
+   ]
+  }
+ },
+ "difficulties": {
+  "heroic": {
+   "label": "Normal / Heroic",
+   "times": {},
+   "duration": 282,
+   "durationFrom": "prior: this season's median kill of the other bosses of a raid"
+  },
+  "mythic": {
+   "label": "Mythic",
+   "times": {},
+   "duration": 375,
+   "durationFrom": "prior: this season's median kill of the other bosses of a raid"
+  }
+ }
+}

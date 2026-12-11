@@ -1,0 +1,488 @@
+{
+ "id": "echo_of_archaedas",
+ "name": "Echo of Archaedas",
+ "draft": true,
+ "ptr": true,
+ "source": "Draft from the in-game Adventure Guide (wago.tools build 12.2.0.71371): abilities and suggested types only, no timings yet.",
+ "notes": "Draft: check every mechanic type (\"unknown\" and \"skip\" are not simulated), then fill times with tools/bw-update.js (BigWigs) or real logs. Stage starts are evenly spaced placeholders.",
+ "encounterId": 2908,
+ "defaultDuration": 300,
+ "stages": [
+  {
+   "id": 1,
+   "atPct": 0,
+   "title": "Stage One: The Titans' Will"
+  },
+  {
+   "id": 2,
+   "atPct": 33,
+   "title": "Intermission: Meltdown"
+  },
+  {
+   "id": 3,
+   "atPct": 67,
+   "title": "Stage Two: Totality"
+  }
+ ],
+ "mechanics": {
+  "the_dark_eclipse": {
+   "label": "The Dark Eclipse",
+   "type": "unknown",
+   "spell": 1317303,
+   "stage": 1,
+   "icons": [],
+   "why": "",
+   "desc": "Midnight waxes across the chamber floor as Xal'atath eclipses the Worldsoul above, inflicting N Shadow damage every N sec to players within.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "lockdown": {
+   "label": "Lockdown",
+   "type": "movement",
+   "spell": 1321568,
+   "stage": 1,
+   "icons": [
+    "important"
+   ],
+   "why": "players move",
+   "desc": "The Echo of Archaedas marks several players with titan energy. After N, each mark detonates and inflicts N Arcane damage to players within N yards and knocks them away.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "lockdown_network": {
+   "label": "Lockdown Network",
+   "type": "movement",
+   "spell": 1319895,
+   "stage": 1,
+   "icons": [],
+   "why": "players move",
+   "desc": "A network of titan beams links players, inflicting N Arcane damage every N sec and reducing their movement speed by N%. The network dissipates once none of its beams cross, granting linked players Unauthorized Access.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "unauthorized_access": {
+   "label": "Unauthorized Access",
+   "type": "unknown",
+   "spell": 1326106,
+   "stage": 1,
+   "icons": [],
+   "why": "",
+   "desc": "Reduces damage taken from The Dark Eclipse by N% for N.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "purging_protocol": {
+   "label": "Purging Protocol",
+   "type": "unknown",
+   "spell": 1333946,
+   "stage": 1,
+   "icons": [],
+   "why": "",
+   "desc": "The Seat of the Architect inflicts N Arcane damage every N sec to players with Unauthorized Access outside The Dark Eclipse. The strength of this effect increases over time.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "deploy_constructs": {
+   "label": "Deploy Constructs",
+   "type": "movement",
+   "spell": 1321060,
+   "stage": 1,
+   "icons": [],
+   "why": "players move",
+   "desc": "The Echo of Archaedas directs beams of titan energy across the chamber, fabricating a Worldcore Warder and several Containment Apparatuses.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "projected_plating": {
+   "label": "Projected Plating",
+   "type": "vulnerable",
+   "multiplier": 0.5,
+   "duration": 15,
+   "spell": 1321071,
+   "stage": 1,
+   "icons": [
+    "important"
+   ],
+   "why": "boss takes LESS damage (multiplier < 1)",
+   "desc": "The Echo of Archaedas reinforces Worldcore Warders within N yards with holographic titansteel plating, reducing their damage taken by N%.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "worldcore_warder": {
+   "label": "Worldcore Warder (adds)",
+   "type": "adds",
+   "stage": 1,
+   "count": 1,
+   "icons": [],
+   "why": "add in the guide",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "count",
+    "health",
+    "duration"
+   ]
+  },
+  "containment_apparatus": {
+   "label": "Containment Apparatus (adds)",
+   "type": "adds",
+   "stage": 1,
+   "count": 1,
+   "icons": [],
+   "why": "add in the guide",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "count",
+    "health",
+    "duration"
+   ]
+  },
+  "forging_strike": {
+   "label": "Forging Strike",
+   "type": "skip",
+   "spell": 1317329,
+   "stage": 1,
+   "icons": [
+    "tank"
+   ],
+   "why": "tank ability",
+   "desc": "The Echo of Archaedas slams his hammer into his current target, inflicting N Physical damage and N Arcane damage to players within N yards and knocking the target back. The impact applies Fractured Will and creates a Replication Circuit. $?DIFF16[\\r\\n\\r\\nThe impact also tempers a Hardened Mote, laun",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "replication_circuit": {
+   "label": "Replication Circuit",
+   "type": "unknown",
+   "spell": 1329402,
+   "stage": 1,
+   "icons": [],
+   "why": "",
+   "desc": "A circuit of titan energy spreads from the impact, slowing players within it by N%. When it discharges, it inflicts N Arcane damage to players still inside and forges N Holographic NGuardian:Guardians; along its path.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "holographic_guardian": {
+   "label": "Holographic Guardian (adds)",
+   "type": "adds",
+   "stage": 1,
+   "count": 1,
+   "icons": [],
+   "why": "add in the guide",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "count",
+    "health",
+    "duration"
+   ]
+  },
+  "stellar_might": {
+   "label": "Stellar Might",
+   "type": "skip",
+   "spell": 1331618,
+   "stage": 1,
+   "icons": [
+    "tank"
+   ],
+   "why": "tank ability",
+   "desc": "The Echo of Archaedas' melee attacks imbue him with additional strength, increasing his autoattack damage by N%. This effect stacks. When the Echo of Archaedas switches to a new target, Stellar Might is reset.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "void_convulsions": {
+   "label": "Void Convulsions",
+   "type": "unknown",
+   "spell": 1327328,
+   "stage": 1,
+   "icons": [
+    "heroic"
+   ],
+   "why": "",
+   "difficulty": "heroic+",
+   "desc": "A player or construct that crosses the edge of The Dark Eclipse causes the Void to convulse, inflicting N Shadow damage to all players.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "resonance_of_the_worldsoul": {
+   "label": "Resonance of the Worldsoul",
+   "type": "skip",
+   "spell": 1325973,
+   "stage": 1,
+   "icons": [
+    "healer"
+   ],
+   "why": "raid damage (healers)",
+   "desc": "The Seat of the Architect thrums with titanic power, inflicting N Arcane damage every N sec to players outside The Dark Eclipse.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "malevolent_upload": {
+   "label": "Malevolent Upload",
+   "type": "unknown",
+   "spell": 1329135,
+   "stage": 2,
+   "icons": [],
+   "why": "",
+   "desc": "Void within the Worldcore Mainframe projects Corrupted Custodians across the chamber, inflicting N Shadow damage to players within N yards of impact.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "corrupted_custodian": {
+   "label": "Corrupted Custodian (adds)",
+   "type": "adds",
+   "stage": 2,
+   "count": 1,
+   "icons": [],
+   "why": "add in the guide",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "count",
+    "health",
+    "duration"
+   ]
+  },
+  "runaway_meltdown": {
+   "label": "Runaway Meltdown",
+   "type": "unknown",
+   "spell": 1325471,
+   "stage": 2,
+   "icons": [],
+   "why": "",
+   "desc": "The Worldcore Mainframe surges with Void energy every N sec, inflicting N Shadow damage to all players. Returning enough Mainframe Components ends the meltdown and triggers Core Discharge.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "core_discharge": {
+   "label": "Core Discharge",
+   "type": "unknown",
+   "spell": 1321042,
+   "stage": 2,
+   "icons": [],
+   "why": "",
+   "desc": "The restored Worldcore Mainframe releases a burst of corrupted energy as the Echo of Archaedas reassembles, inflicting N Shadow damage to all players and knocking them away.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "dark_lightning": {
+   "label": "Dark Lightning",
+   "type": "unknown",
+   "spell": 1325258,
+   "stage": 2,
+   "icons": [],
+   "why": "",
+   "desc": "Void lightning arcs from the Worldcore Mainframe toward several players, inflicting N Shadow damage to players within N yards of each impact.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "whispers_of_the_worldsoul": {
+   "label": "Whispers of the Worldsoul",
+   "type": "skip",
+   "spell": 1326588,
+   "stage": 2,
+   "icons": [
+    "healer"
+   ],
+   "why": "raid damage (healers)",
+   "desc": "The Seat of the Architect thrums with an insidious power, inflicting N Shadow damage every N sec to all players.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ],
+   "stages": [
+    2,
+    3
+   ]
+  },
+  "totality": {
+   "label": "Totality",
+   "type": "unknown",
+   "spell": 1324139,
+   "stage": 3,
+   "icons": [],
+   "why": "",
+   "desc": "The Echo of Archaedas channels Void energy into the Worldcore Mainframe, inflicting N Shadow damage to all players every N sec for N.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "eclipsed_verdict": {
+   "label": "Eclipsed Verdict",
+   "type": "unknown",
+   "spell": 1318047,
+   "stage": 3,
+   "icons": [
+    "tank",
+    "important"
+   ],
+   "why": "",
+   "desc": "The Echo of Archaedas slams his current target with Void-infused force, inflicting N Physical damage and applying Null Fracture to players within N yards of the impact. The impact also launches several Corrupted Masses into the air.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "null_fracture": {
+   "label": "Null Fracture",
+   "type": "skip",
+   "spell": 1323491,
+   "stage": 3,
+   "icons": [
+    "tank"
+   ],
+   "why": "tank ability",
+   "desc": "Inflicts N Shadow damage every N sec and increases damage taken from Eclipsed Verdict by N% for N. This effect stacks.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "corrupted_mass": {
+   "label": "Corrupted Mass",
+   "type": "unknown",
+   "spell": 1323561,
+   "stage": 3,
+   "icons": [],
+   "why": "",
+   "desc": "A suspended Corrupted Mass slowly falls toward the floor. Players standing beneath draw it closer to them. The Corrupted Mass bursts when it lands, inflicting N Shadow damage to all players and afflicting them with Corruption.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "corruption": {
+   "label": "Corruption",
+   "type": "vulnerable",
+   "multiplier": 1.5,
+   "duration": 15,
+   "spell": 1323705,
+   "stage": 3,
+   "icons": [
+    "healer"
+   ],
+   "why": "boss takes more damage",
+   "desc": "Absorbs the next N healing received. While the absorb persists, damage taken from Corrupted Mass is increased by N%.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "darkened_cosmos": {
+   "label": "Darkened Cosmos",
+   "type": "movement",
+   "spell": 1330345,
+   "stage": 3,
+   "icons": [],
+   "why": "players move",
+   "desc": "The Echo of Archaedas calls down shards of the Void on several players. After N, each shard crashes to the ground, inflicting N Shadow damage to players within N yards of the impact and forming a darkened star.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "umbral_constellation": {
+   "label": "Umbral Constellation",
+   "type": "movement",
+   "spell": 1330971,
+   "stage": 3,
+   "icons": [
+    "deadly"
+   ],
+   "why": "players move",
+   "desc": "Beams of Void energy link the darkened stars into constellations, inflicting N Shadow damage every N sec to players within and reducing their movement speed by N%.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "directive_eradicate": {
+   "label": "Directive: Eradicate",
+   "type": "adds",
+   "spell": 1333721,
+   "stage": 3,
+   "icons": [
+    "heroic"
+   ],
+   "why": "summons adds",
+   "difficulty": "heroic+",
+   "desc": "The Echo of Archaedas summons Corrupted Guardians that arc cascading waves of lightning. Each wave inflicts N Shadow damage to players it hits and stuns them for N.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  }
+ },
+ "difficulties": {
+  "heroic": {
+   "label": "Normal / Heroic",
+   "times": {},
+   "duration": 480,
+   "durationFrom": "prior: this season's median kill of the last two bosses of a raid"
+  },
+  "mythic": {
+   "label": "Mythic",
+   "times": {},
+   "duration": 607,
+   "durationFrom": "prior: this season's median kill of the last two bosses of a raid"
+  }
+ }
+}

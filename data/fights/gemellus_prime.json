@@ -1,0 +1,351 @@
+{
+ "id": "gemellus_prime",
+ "name": "Gemellus Prime",
+ "draft": true,
+ "ptr": true,
+ "source": "Draft from the in-game Adventure Guide (wago.tools build 12.2.0.71371): abilities and suggested types only, no timings yet.",
+ "notes": "Draft: check every mechanic type (\"unknown\" and \"skip\" are not simulated), then fill times with tools/bw-update.js (BigWigs) or real logs. Stage starts are evenly spaced placeholders.",
+ "encounterId": 2907,
+ "defaultDuration": 300,
+ "mechanics": {
+  "proliferate": {
+   "label": "Proliferate",
+   "type": "unknown",
+   "spell": 1318509,
+   "stage": 1,
+   "icons": [],
+   "why": "",
+   "desc": "Gemellus inflicts N Shadow damage to all players every N sec as it draws power. After N, Gemellus erupts into a Constellation and inflicts N Shadow damage to all players. Large groups of players form big stars and isolated players form small stars.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "constellation_two_from_one": {
+   "label": "Constellation: Two From One",
+   "type": "unknown",
+   "spell": 1315695,
+   "stage": 1,
+   "icons": [],
+   "why": "",
+   "desc": "Gemellus draws power from a Constellation formed of two large stars, increasing its damage done by N%.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "shatter_two_from_one": {
+   "label": "Shatter: Two From One",
+   "type": "vulnerable",
+   "multiplier": 1.5,
+   "duration": 15,
+   "spell": 1319409,
+   "stage": 1,
+   "icons": [],
+   "why": "boss takes more damage",
+   "desc": "Breaking this Constellation causes Candescent Stardust to inflict N% additional damage and Gemellus to take N% increased damage. This effect empowers Cosmic Rip, splitting Gemellus each time it teleports.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "constellation_leader_of_the_swarm": {
+   "label": "Constellation: Leader of the Swarm",
+   "type": "unknown",
+   "spell": 1315697,
+   "stage": 1,
+   "icons": [],
+   "why": "",
+   "desc": "Gemellus draws power from a Constellation formed of one large star and a multitude of small stars, increasing its damage done by N%.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "shatter_leader_of_the_swarm": {
+   "label": "Shatter: Leader of the Swarm",
+   "type": "vulnerable",
+   "multiplier": 1.5,
+   "duration": 15,
+   "spell": 1319414,
+   "stage": 1,
+   "icons": [],
+   "why": "boss takes more damage",
+   "desc": "Breaking this Constellation causes Candescent Stardust to inflict N% additional damage and Gemellus to take N% increased damage. This effect empowers Gravity Pulse, causing it to grow in intensity.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "constellation_cosmic_invaders": {
+   "label": "Constellation: Cosmic Invaders",
+   "type": "unknown",
+   "spell": 1315698,
+   "stage": 1,
+   "icons": [],
+   "why": "",
+   "desc": "Gemellus draws power from a Constellation formed completely of small stars, increasing its damage done by N%.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "shatter_cosmic_invaders": {
+   "label": "Shatter: Cosmic Invaders",
+   "type": "vulnerable",
+   "multiplier": 1.5,
+   "duration": 15,
+   "spell": 1319416,
+   "stage": 1,
+   "icons": [],
+   "why": "boss takes more damage",
+   "desc": "Breaking this Constellation causes Candescent Stardust to inflict N% additional damage and Gemellus to take N% increased damage. This effect empowers Astral Cinders, causing Wrack when dispelled.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "wrack": {
+   "label": "Wrack",
+   "type": "unknown",
+   "spell": 1322960,
+   "stage": 1,
+   "icons": [],
+   "why": "",
+   "desc": "Dispelling Astral Cinders wracks the mind, absorbing the next N healing on the dispeller.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "shield_of_many": {
+   "label": "Shield of Many",
+   "type": "adds",
+   "spell": 1319548,
+   "stage": 1,
+   "icons": [],
+   "why": "summons adds",
+   "desc": "Gemellus spawn protect the Prime, reducing damage taken by N% for N. This effect is removed early if the spawn are destroyed.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "gemellus": {
+   "label": "Gemellus (adds)",
+   "type": "adds",
+   "stage": 1,
+   "count": 1,
+   "icons": [
+    "tank"
+   ],
+   "why": "add in the guide",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "count",
+    "health",
+    "duration"
+   ]
+  },
+  "gemellus_minoris": {
+   "label": "Gemellus Minoris (adds)",
+   "type": "adds",
+   "stage": 1,
+   "count": 1,
+   "icons": [],
+   "why": "add in the guide",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "count",
+    "health",
+    "duration"
+   ]
+  },
+  "mercurial_gemellus": {
+   "label": "Mercurial Gemellus (adds)",
+   "type": "adds",
+   "stage": 1,
+   "count": 1,
+   "icons": [
+    "heroic"
+   ],
+   "why": "add in the guide",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "count",
+    "health",
+    "duration"
+   ]
+  },
+  "hunger_mote": {
+   "label": "Hunger: Mote",
+   "type": "unknown",
+   "spell": 1327136,
+   "stage": 1,
+   "icons": [],
+   "why": "",
+   "desc": "Gemellus marks random players with Hunger: Mote for N. Upon expiration, if those players are not forming a small star, they perish.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "hunger_star": {
+   "label": "Hunger: Star",
+   "type": "unknown",
+   "spell": 1327119,
+   "stage": 1,
+   "icons": [],
+   "why": "",
+   "desc": "Gemellus marks random players with Hunger: Star for N. Upon expiration, if those players are not forming a large star, they perish.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "hunger_entropy": {
+   "label": "Hunger: Entropy",
+   "type": "unknown",
+   "spell": 1327159,
+   "stage": 1,
+   "icons": [],
+   "why": "",
+   "desc": "Gemellus marks random players with Hunger: Entropy for N. Upon expiration, if those players are forming any star, they perish.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "cosmic_rip": {
+   "label": "Cosmic Rip",
+   "type": "unknown",
+   "spell": 1318359,
+   "stage": 1,
+   "icons": [],
+   "why": "",
+   "desc": "Gemellus gathers energy and rapidly teleports to up to N players, inflicting N Shadow damage every N sec for N to players within N yards of the impact points. This effect stacks.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "null_zone": {
+   "label": "Null Zone",
+   "type": "movement",
+   "spell": 1318429,
+   "stage": 1,
+   "icons": [],
+   "why": "players move",
+   "desc": "Cosmic Rip tears a hole in the cosmos for N, inflicting N Shadow damage to players within every N sec.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "gravity_pulse": {
+   "label": "Gravity Pulse",
+   "type": "movement",
+   "spell": 1318160,
+   "stage": 1,
+   "icons": [],
+   "why": "players move",
+   "desc": "Gemellus pulses cosmic power, inflicting N Shadow damage to all players every N sec for N. This effect pushes players away.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "astral_cinders": {
+   "label": "Astral Cinders",
+   "type": "unknown",
+   "spell": 1315895,
+   "stage": 1,
+   "icons": [
+    "magic"
+   ],
+   "why": "",
+   "desc": "Gemellus calls down motes of star energy upon random players, inflicting N Shadow damage every N sec for N.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "psychic_sear": {
+   "label": "Psychic Sear",
+   "type": "unknown",
+   "spell": 1315869,
+   "stage": 1,
+   "icons": [],
+   "why": "",
+   "desc": "Gemellus assaults the minds of random players, inflicting N Shadow damage to all players within N yards of each target every N sec for N.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "galactic_blast": {
+   "label": "Galactic Blast",
+   "type": "skip",
+   "spell": 1315808,
+   "stage": 1,
+   "icons": [
+    "tank"
+   ],
+   "why": "tank ability",
+   "desc": "Gemellus launches cosmic energy at its current target, inflicting N Shadow damage and knocking them away. This causes the target to suffer N% more damage and knockback from Galactic Blast for N. This effect stacks.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "candescent_stardust": {
+   "label": "Candescent Stardust",
+   "type": "unknown",
+   "spell": 1325963,
+   "stage": 1,
+   "icons": [],
+   "why": "",
+   "desc": "Stardust radiates from Gemellus, inflicting N Shadow damage to all players every N sec.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  }
+ },
+ "difficulties": {
+  "heroic": {
+   "label": "Normal / Heroic",
+   "times": {},
+   "duration": 282,
+   "durationFrom": "prior: this season's median kill of the other bosses of a raid"
+  },
+  "mythic": {
+   "label": "Mythic",
+   "times": {},
+   "duration": 375,
+   "durationFrom": "prior: this season's median kill of the other bosses of a raid"
+  }
+ }
+}

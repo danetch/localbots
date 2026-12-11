@@ -1,0 +1,254 @@
+{
+ "id": "forgewatcher_eccutus",
+ "name": "Forgewatcher Eccutus",
+ "draft": true,
+ "ptr": true,
+ "source": "Draft from the in-game Adventure Guide (wago.tools build 12.2.0.71371): abilities and suggested types only, no timings yet.",
+ "notes": "Draft: check every mechanic type (\"unknown\" and \"skip\" are not simulated), then fill times with tools/bw-update.js (BigWigs) or real logs. Stage starts are evenly spaced placeholders.",
+ "encounterId": 2904,
+ "defaultDuration": 300,
+ "mechanics": {
+  "titanic_matrices": {
+   "label": "Titanic Matrices",
+   "type": "unknown",
+   "spell": 1323408,
+   "stage": 1,
+   "icons": [
+    "important"
+   ],
+   "why": "",
+   "desc": "The Forgewatcher creates arcane matrices throughout the chamber, inflicting N Arcane damage to players within N yards upon creation. Each active matrix provides Eccutus with Matrix Armor.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "matrix_armor": {
+   "label": "Matrix Armor",
+   "type": "unknown",
+   "spell": 1334303,
+   "stage": 1,
+   "icons": [],
+   "why": "",
+   "desc": "",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "stellar_shrapnel": {
+   "label": "Stellar Shrapnel",
+   "type": "unknown",
+   "spell": 1330931,
+   "stage": 1,
+   "icons": [
+    "mythic"
+   ],
+   "why": "",
+   "difficulty": "mythic",
+   "desc": "A matrix explodes into shards of titanic energy which inflict N Arcane damage on contact. After flying outward, they are pulled back to the matrix core they came from. Each core that isn't smothered by an enemy when the shards converge reforms into a Titanic Matrix. Enemies that interfere with the m",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "alignment_blade": {
+   "label": "Alignment Blade",
+   "type": "movement",
+   "spell": 1334330,
+   "stage": 1,
+   "icons": [
+    "magic"
+   ],
+   "why": "players move",
+   "desc": "Forgewatcher Eccutus marks several players to be struck with deadly blades with a Targeting Signature. Upon removal, a marked decoy is left in the target's wake. The blades surge to their marked targets as the effect expires, inflicting N Arcane damage in a line centered on the target. Disarms Titan",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "constellating_arrow": {
+   "label": "Constellating Arrow",
+   "type": "unknown",
+   "spell": 1321081,
+   "stage": 1,
+   "icons": [],
+   "why": "",
+   "desc": "The Forgewatcher marks several players, then ricochets an arrow of light through their locations, inflicting N Arcane damage. Disarms Titanic Matrices.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "cynosure_staff": {
+   "label": "Cynosure Staff",
+   "type": "movement",
+   "spell": 1326557,
+   "stage": 1,
+   "icons": [],
+   "why": "players move",
+   "desc": "The Forgewatcher concentrates several surges of titanic magic at points on the ground, inflicting N Arcane damage to enemies within each surge. Disarms Titanic Matrix.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "cynosure_staff_2": {
+   "label": "Cynosure Staff",
+   "type": "movement",
+   "spell": 1325999,
+   "stage": 1,
+   "icons": [],
+   "why": "players move",
+   "desc": "The Forgewatcher concentrates a surge of titanic magic at a point on the ground. The release of that magical energy inflicts N Arcane damage to all enemies, and an additional N Arcane damage to enemies within the surge area. $?DIFF16[On Mythic difficulty, enemies within the surge area also take an a",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "protocol_forge_order": {
+   "label": "Protocol: Forge Order",
+   "type": "vulnerable",
+   "multiplier": 1.5,
+   "duration": 15,
+   "spell": 1321646,
+   "stage": 1,
+   "icons": [],
+   "why": "boss takes more damage",
+   "desc": "The Forgewatcher moves to the forge to craft a new creation. Beams of energy activate throughout the chamber, accelerating the creation of his next weapon if they make contact with the forge. His unwavering focus on his work leaves him vulnerable to attack.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "energy_beam": {
+   "label": "Energy Beam",
+   "type": "movement",
+   "spell": 1323851,
+   "stage": 1,
+   "icons": [],
+   "why": "players move",
+   "desc": "A beam of light that inflicts N Arcane damage upon impact, and an additional N Arcane damage every N sec for N. This effect stacks.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "lens_flare": {
+   "label": "Lens Flare",
+   "type": "unknown",
+   "spell": 1319070,
+   "stage": 1,
+   "icons": [],
+   "why": "",
+   "desc": "Forgewatcher Eccutus creates an arcane field to rid the chamber of life-forms and discard suboptimal weapons. Enemies passing through the field suffer N Arcane damage. $?DIFF16[Enemies within Nyd of them also suffer N Arcane damage.][] Any Titanic Matrices caught in the field are detonated, causing ",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "matrix_detonation": {
+   "label": "Matrix Detonation",
+   "type": "movement",
+   "spell": 1319071,
+   "stage": 1,
+   "icons": [
+    "deadly"
+   ],
+   "why": "players move",
+   "desc": "The Titanic Matrix is destroyed, inflicting N Arcane damage to all players and an additional N Arcane damage every N sec for N. This effect stacks.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "containment_field": {
+   "label": "Containment Field",
+   "type": "unknown",
+   "spell": 1319227,
+   "stage": 1,
+   "icons": [
+    "heroic"
+   ],
+   "why": "",
+   "difficulty": "heroic+",
+   "desc": "Fields of titanic energy sweep across the forge room, inflicting N Arcane damage every N sec to players within their effects, and reduces the movement speed of players who come into contact with it by N% for N.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "hammer_of_conviction": {
+   "label": "Hammer of Conviction",
+   "type": "skip",
+   "spell": 1319247,
+   "stage": 1,
+   "icons": [
+    "tank"
+   ],
+   "why": "tank ability",
+   "desc": "The Forgewatcher crushes his current target with the weight of Val'denar, inflicting N Physical damage in a frontal cone and increasing Physical damage taken by N% for N. Disarms Titanic Matrices.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "celestial_static": {
+   "label": "Celestial Static",
+   "type": "skip",
+   "spell": 1318610,
+   "stage": 1,
+   "icons": [
+    "healer"
+   ],
+   "why": "raid damage (healers)",
+   "desc": "The Forgewatcher sends a jolt of titanic energy through players, inflicting N Arcane damage upon impact and an additional N Arcane damage every N sec for N.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "holographic_crash": {
+   "label": "Holographic Crash",
+   "type": "movement",
+   "spell": 1331633,
+   "stage": 1,
+   "icons": [],
+   "why": "players move",
+   "desc": "Blasts of energy hit all enemies as Eccutus's holograms teleport out to their standby positions to await his orders, inflicting N Arcane damage.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  }
+ },
+ "difficulties": {
+  "heroic": {
+   "label": "Normal / Heroic",
+   "times": {},
+   "duration": 282,
+   "durationFrom": "prior: this season's median kill of the other bosses of a raid"
+  },
+  "mythic": {
+   "label": "Mythic",
+   "times": {},
+   "duration": 375,
+   "durationFrom": "prior: this season's median kill of the other bosses of a raid"
+  }
+ }
+}

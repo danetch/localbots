@@ -1,0 +1,278 @@
+{
+ "id": "keth_rezar_oblivion_s_grasp",
+ "name": "Keth'rezar, Oblivion's Grasp",
+ "draft": true,
+ "ptr": true,
+ "source": "Draft from the in-game Adventure Guide (wago.tools build 12.2.0.71371): abilities and suggested types only, no timings yet.",
+ "notes": "Draft: check every mechanic type (\"unknown\" and \"skip\" are not simulated), then fill times with tools/bw-update.js (BigWigs) or real logs. Stage starts are evenly spaced placeholders.",
+ "encounterId": 2903,
+ "defaultDuration": 300,
+ "stages": [
+  {
+   "id": 1,
+   "atPct": 0,
+   "title": "Stage One: Grasp of Oblivion"
+  },
+  {
+   "id": 2,
+   "atPct": 50,
+   "title": "Stage Two: End of Oblivion"
+  }
+ ],
+ "mechanics": {
+  "oblivion_s_grasp": {
+   "label": "Oblivion's Grasp",
+   "type": "unknown",
+   "spell": 1317945,
+   "stage": 1,
+   "icons": [],
+   "why": "",
+   "desc": "Keth'rezar traps enemies in its void arena, inflicting N Shadow damage to all players every N sec. Arena boundaries inflict Void Bound on any players they touch.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ],
+   "stages": [
+    1,
+    2
+   ]
+  },
+  "void_bound": {
+   "label": "Void Bound",
+   "type": "movement",
+   "spell": 1304906,
+   "stage": 1,
+   "icons": [],
+   "why": "players move",
+   "desc": "Arena boundaries knock back and wither any player they touch. This reduces movement speed, damage done, and healing done by N% for N.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ],
+   "stages": [
+    1,
+    2
+   ]
+  },
+  "writhing_madness": {
+   "label": "Writhing Madness",
+   "type": "skip",
+   "spell": 1305273,
+   "stage": 1,
+   "icons": [
+    "healer"
+   ],
+   "why": "raid damage (healers)",
+   "desc": "Keth'rezar calls orbs of madness from the Void that writhe toward their master. If absorbed by a player, this madness inflicts N Shadow damage every N sec, increasing movement speed but reducing healing received by N% for N. This effect stacks. If the orbs reach Keth'rezar, they inflict Writhing Mad",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ],
+   "stages": [
+    1,
+    2
+   ]
+  },
+  "consuming_horror": {
+   "label": "Consuming Horror",
+   "type": "unknown",
+   "spell": 1305304,
+   "stage": 1,
+   "icons": [],
+   "why": "",
+   "desc": "Festering horror that consumes any player it touches, reducing movement speed by N% and inflicting N Shadow damage every N sec for N.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ],
+   "stages": [
+    1,
+    2
+   ]
+  },
+  "abyssal_domain": {
+   "label": "Abyssal Domain",
+   "type": "skip",
+   "spell": 1306631,
+   "stage": 1,
+   "icons": [
+    "tank"
+   ],
+   "why": "tank ability",
+   "desc": "Keth'rezar slams its current target, inflicting N Shadow damage divided evenly between all players within N yards, trapping them and obscuring their vision. Abyssal Domain inflicts N Shadow damage every N sec to players within. Keth'rezar then attacks its domain victims repeatedly with Abyssal Crush",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "abyssal_crush": {
+   "label": "Abyssal Crush",
+   "type": "movement",
+   "spell": 1306935,
+   "stage": 1,
+   "icons": [],
+   "why": "players move",
+   "desc": "Keth'rezar charges a fist and slams one side of the domain, inflicting N Physical damage. That side of the domain erupts, knocking up all players struck and inflicting N Shadow damage. If Keth'rezar's fist fails to strike any player, it will inflict Unchecked Anger to all players in the Abyssal Doma",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "unchecked_anger": {
+   "label": "Unchecked Anger",
+   "type": "skip",
+   "spell": 1307546,
+   "stage": 1,
+   "icons": [
+    "tank"
+   ],
+   "why": "tank ability",
+   "desc": "If Abyssal Crush's center fails to strike any player, Keth'rezar inflicts N Shadow damage to all players within the Abyssal Domain and stuns them for N.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "void_tempered": {
+   "label": "Void-Tempered",
+   "type": "vulnerable",
+   "multiplier": 1.5,
+   "duration": 15,
+   "spell": 1310859,
+   "stage": 1,
+   "icons": [],
+   "why": "boss takes more damage",
+   "desc": "Domain exposure weakens the victim's body but strengthens their soul. Void-Tempered players take N% increased damage from the initial impact of Abyssal Domain, but resist Phantasmal Wrath for N.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "phantasmal_wrath": {
+   "label": "Phantasmal Wrath",
+   "type": "movement",
+   "spell": 1310880,
+   "stage": 1,
+   "icons": [
+    "important"
+   ],
+   "why": "players move",
+   "desc": "Upon reaching 100 energy, Keth'rezar screams into the Void, summoning Phantasmal Echoes and overwhelming any player not Void-Tempered. This violently knocks back victims and inflicts N Shadow damage every N sec for N.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "phantasmal_echoes": {
+   "label": "Phantasmal Echoes",
+   "type": "adds",
+   "spell": 1308191,
+   "stage": 1,
+   "icons": [
+    "important"
+   ],
+   "why": "summons adds",
+   "desc": "Keth'rezar summons umbral shades of itself. Each Phantasmal Echo inflicts N Shadow damage every N sec to any players caught in their wake, and will target a player for Phantasmal Oblivion.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ],
+   "stages": [
+    1,
+    2
+   ]
+  },
+  "phantasmal_oblivion": {
+   "label": "Phantasmal Oblivion",
+   "type": "movement",
+   "spell": 1308484,
+   "stage": 1,
+   "icons": [
+    "deadly"
+   ],
+   "why": "players move",
+   "desc": "Phantasmal Echoes channel a deadly torrent, inflicting N Shadow damage every N sec to any players and Phantasms caught in its path. The Void comes for both player and Phantasm alike.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ],
+   "stages": [
+    1,
+    2
+   ]
+  },
+  "abyssal_assault": {
+   "label": "Abyssal Assault",
+   "type": "movement",
+   "spell": 1309589,
+   "stage": 2,
+   "icons": [
+    "important"
+   ],
+   "why": "players move",
+   "desc": "Keth'rezar charges a fist and slams one side of the domain, inflicting Oblivion's End to any player struck. Eruptions cascade down that side of the domain, knocking up all players struck and inflicting N Shadow damage. If Keth'rezar's fist fails to strike any player, it will inflict Unchecked Rage t",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "oblivion_s_end": {
+   "label": "Oblivion's End",
+   "type": "skip",
+   "spell": 1315707,
+   "stage": 2,
+   "icons": [
+    "tank"
+   ],
+   "why": "tank ability",
+   "desc": "Keth'rezar's fist slowly unravels the target into oblivion, inflicting N Physical damage and increasing damage taken from Abyssal Assault by N% for N.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  },
+  "unchecked_rage": {
+   "label": "Unchecked Rage",
+   "type": "skip",
+   "spell": 1309615,
+   "stage": 2,
+   "icons": [
+    "tank"
+   ],
+   "why": "tank ability",
+   "desc": "If Abyssal Assault's center fails to strike any player, Keth'rezar inflicts N Shadow damage to all players within the Abyssal Domain and stuns them for N.",
+   "timesFrom": "none",
+   "assumed": [
+    "times",
+    "duration"
+   ]
+  }
+ },
+ "difficulties": {
+  "heroic": {
+   "label": "Normal / Heroic",
+   "times": {},
+   "duration": 282,
+   "durationFrom": "prior: this season's median kill of the other bosses of a raid"
+  },
+  "mythic": {
+   "label": "Mythic",
+   "times": {},
+   "duration": 375,
+   "durationFrom": "prior: this season's median kill of the other bosses of a raid"
+  }
+ }
+}
