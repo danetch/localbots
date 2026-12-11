@@ -2,12 +2,17 @@
  "values": {
   "ptrBuild": {
    "live": "12.1.7.71401",
-   "ptr": "12.1.7.71238",
+   "ptr": "12.2.0.71371",
+   "ptrGame": "wowxptr",
+   "ptrs": {
+    "wowt": "12.1.7.71238",
+    "wowxptr": "12.2.0.71371"
+   },
    "beta": "12.0.1.66220",
    "source": "blizzard"
   },
   "ptrRaids": {
-   "build": "12.1.7.71238",
+   "build": "12.2.0.71371",
    "extra": {}
   },
   "bigwigs": [
