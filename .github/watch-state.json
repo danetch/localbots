@@ -32,7 +32,7 @@
   ],
   "simc": {
    "branch": "midnight",
-   "live": "12.1.7.71319",
+   "live": "12.1.7.71401",
    "ptr": "12.2.0.71371",
    "profiles": [
     "MID1",
