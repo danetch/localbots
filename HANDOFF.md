@@ -981,3 +981,11 @@ for minor-patch PTRs like 12.1.7).
 - season-ptr.json "game" may be "wowxptr": lib/preview.js GAMES (label PTR) -> main.js previewBuild reads that product.
   Apps older than this change fall back to "wowt" for the preview's game data (wrong build) until they update: a release is needed.
 - Tests: 95 pass (newestPtr, collect with wowxptr newer, preview label).
+
+=== 11 DEC: v0.10.7 — PREVIEW ON THE SECOND PTR, FIGHT DRAFTS ON DEMAND ===
+- v0.10.7: lib/preview.js knows "wowxptr" (season-ptr.json MID3 is on it): older apps fell back to "wowt" (12.1.7 build) for the preview's
+  game data. Release only for that.
+- tools/journal-draft.js: wago answers checked (status + CSV header), 4 tries, the failing table is named. On 12.2.0.71371 the watch step
+  failed with "Column not found in CSV: ID" (an error page read as CSV): no fight drafts for The Worldcore / The Gearhold.
+- .github/workflows/fight-drafts.yml (workflow_dispatch: instances, build = watch-state PTR by default, beta): journal-draft, make-data,
+  npm test, branch fight-drafts, PR merged by the workflow.

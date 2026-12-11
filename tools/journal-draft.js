@@ -9,8 +9,20 @@ const arg = k => { const i = process.argv.indexOf('--' + k); return i > 0 ? proc
 (async () => {
   let build = arg('build');
   if (!build && (has('ptr') || has('beta'))) build = (await (await fetch('https://wago.tools/api/builds/latest')).json())[has('beta') ? 'wow_beta' : 'wowt'].version;
-  const csv = arg('csv'), get = async n => csv ? fs.readFileSync(path.join(csv, n + '.csv'), 'utf8')
-    : (await (await fetch(`https://wago.tools/db2/${n}/csv${build ? '?build=' + build : ''}`)).text());
+  // wago answers can fail (rate limit, big tables such as Spell): checked and retried, the table is named in the error
+  // (an unchecked error page read as CSV gave "Column not found in CSV: ID" on 12.2.0.71371, 11 Dec 2026)
+  const fetchCsv = async n => {
+    const u = `https://wago.tools/db2/${n}/csv${build ? '?build=' + build : ''}`;
+    for (let i = 1; ; i++) {
+      let why;
+      try { const r = await fetch(u); const t = await r.text(); if (r.ok && /^\uFEFF?[\w"\[\]]+(,[\w"\[\]]+)+\r?$/.test(t.split('\n', 1)[0])) return t; why = `HTTP ${r.status}, starts with ${JSON.stringify(t.slice(0, 120))}`; }
+      catch (e) { why = e.message; }
+      process.stderr.write(`\n!! ${n} (try ${i}): ${why}\n`);
+      if (i >= 4) throw new Error(`${n}: no CSV from ${u} (${why})`);
+      await new Promise(r => setTimeout(r, 5000 * i));
+    }
+  };
+  const csv = arg('csv'), get = async n => csv ? fs.readFileSync(path.join(csv, n + '.csv'), 'utf8') : fetchCsv(n);
   const t = {}; for (const [k, n] of [['encounter', 'JournalEncounter'], ['section', 'JournalEncounterSection'], ['creature', 'JournalEncounterCreature'], ['spellName', 'SpellName'], ['spell', 'Spell']]) { process.stderr.write(`${n}… `); t[k] = await get(n); }
   let ids = (arg('encounters') || '').split(',').filter(Boolean);
   if (arg('instance')) { const I = new Set(arg('instance').split(',')); ids = readTable(t.encounter, { id: ['ID'], inst: ['JournalInstanceID'] }, o => I.has(o.inst)).map(r => r.id); }

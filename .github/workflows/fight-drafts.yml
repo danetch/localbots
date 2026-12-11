@@ -1,0 +1,55 @@
+# Fight drafts on demand (run by hand): tools/journal-draft.js for Adventure Guide instances of the PTR / beta, when the watch's
+# "Next season in testing" step could not write them (e.g. 12.2.0.71371, 11 Dec 2026: a wago table failed). Same rules as season-next:
+# branch "fight-drafts", PR, merged by the workflow once the tests pass (drafts are "ptr": true: shown only in Season preview mode).
+name: fight-drafts
+on:
+  workflow_dispatch:
+    inputs:
+      instances: { description: 'JournalInstance ids, comma separated (e.g. 1327,1328)', required: true }
+      build: { description: 'Game build (default: the PTR build in .github/watch-state.json)', required: false, default: '' }
+      beta: { description: 'Beta instances (wow_beta) instead of PTR', type: boolean, default: false }
+permissions:
+  contents: write
+  pull-requests: write
+concurrency: watch
+jobs:
+  drafts:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }      # tools/make-data.js reads the fight files' git history
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Fight drafts (branch fight-drafts, pull request)
+        env:
+          IDS: ${{ inputs.instances }}
+          BUILD: ${{ inputs.build }}
+          BETA: ${{ inputs.beta }}
+        run: |
+          set -e
+          git config user.name "polygnome-watch"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          echo "$IDS" | grep -Eq '^[0-9]+(,[0-9]+)*$' || { echo "::error::instances must be ids like 1327,1328"; exit 1; }
+          B="$BUILD"
+          if [ -z "$B" ]; then B=$(node -p "const v=require('./.github/watch-state.json').values.ptrBuild||{};'$BETA'==='true'?v.beta||'':v.ptr||''"); fi
+          echo "$B" | grep -Eq '^([0-9]+\.){3}[0-9]+$' || { echo "::error::no valid build ($B)"; exit 1; }
+          flag=$([ "$BETA" = true ] && echo --beta || echo --ptr)
+          git checkout -B fight-drafts origin/main
+          node tools/journal-draft.js --instance "$IDS" $flag --build "$B"
+          node tools/make-data.js
+          npm install --no-audit --no-fund
+          npm test
+          git add data
+          if git diff --cached --quiet; then echo "::notice::no new fight draft"; exit 0; fi
+          git diff --cached --stat
+          git commit -m "fight drafts: instances $IDS (build $B)"
+          git push -f origin fight-drafts
+          { echo "Fight drafts written by tools/journal-draft.js for instances $IDS (build $B)."
+            echo
+            echo "Shown only in Season preview mode (\"ptr\": true). To review: mechanic types, councils (cleaved or split?), stage starts (placeholders). HANDOFF runbook step 2."
+          } > body.md
+          if [ -z "$(gh pr list --head fight-drafts --state open --json number -q '.[].number')" ]; then
+            gh pr create --base main --head fight-drafts --title "Fight drafts: instances $IDS" --body-file body.md
+          fi
+          gh pr merge fight-drafts --merge --delete-branch
