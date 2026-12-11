@@ -43,7 +43,8 @@ async function collect({ f = fetch, gh, env = process.env, log = () => {}, old =
     return { live: V.of(w, 'us'), ptr: ptrGame ? ptrs[ptrGame] : null, ptrGame, ptrs, beta: b ? V.of(b, 'us') : null, source: w.source };
   });
   let live = null;
-  const liveIds = async () => live || (live = csvIds(await text('https://wago.tools/db2/JournalInstance/csv')));
+  // live Journal = the LIVE build, named: wago's unversioned table can be a newer PTR build (12.2.0 wowxptr, Dec 2026), which hid the new raid
+  const liveIds = async () => live || (live = csvIds(await text(`https://wago.tools/db2/JournalInstance/csv${out.ptrBuild?.live ? '?build=' + out.ptrBuild.live : ''}`)));
   for (const [k, prod] of [['ptrRaids', 'ptr'], ['betaRaids', 'beta']]) await tryDo(k, async () => {
     const b = out.ptrBuild?.[prod]; if (!b) return null;
     const L = await liveIds(), p = csvIds(await text(`https://wago.tools/db2/JournalInstance/csv?build=${b}`));

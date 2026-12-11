@@ -465,7 +465,7 @@ test('watch: collect reads every source (mocked network)', async () => {
   const bz = v => 'Region!STRING:0|BuildConfig!HEX:16|CDNConfig!HEX:16|KeyRing!HEX:16|BuildId!DEC:4|VersionsName!String:0|ProductConfig!HEX:16\n## seqn = 1\n' + ['us', 'eu', 'sg'].map(r => `${r}|a|b|c|${v.split('.')[3]}|${v}|d`).join('\n');
   const f = async u => /products\/wow\/versions/.test(u) ? res(bz('12.1.5.1')) : /products\/wowt\//.test(u) ? res(bz('12.2.0.5')) : /products\/wow_beta/.test(u) ? res('', false)
     : /builds\/latest/.test(u) ? res(JSON.stringify({ wow: { version: '12.1.5.1' }, wowt: { version: '12.2.0.5' } }))
-    : /JournalInstance\/csv\?build/.test(u) ? res('ID,Name_lang\n1,A\n2,B\n') : /JournalInstance/.test(u) ? res('ID,Name_lang\n1,A\n')
+    : /JournalInstance\/csv\?build=12\.1\.5\.1$/.test(u) || /JournalInstance\/csv$/.test(u) ? res('ID,Name_lang\n1,A\n') : /JournalInstance\/csv\?build/.test(u) ? res('ID,Name_lang\n1,A\n2,B\n')
     : /client_data_version_ptr/.test(u) ? res('// Client data versioning information for 12.2.0.5') : /client_data_version/.test(u) ? res('// Client data versioning information for 12.1.5.1') : res('', false);
   const gh = async p => p === '/repos/simulationcraft/simc' ? { default_branch: 'midnight' } : /profiles/.test(p) ? [{ type: 'dir', name: 'MID2' }, { type: 'file', name: 'x' }]
     : [{ type: 'dir', name: 'Core' }, { type: 'dir', name: 'TheVenomousAbyss' }, { type: 'file', name: 'README.md' }];
@@ -474,12 +474,13 @@ test('watch: collect reads every source (mocked network)', async () => {
   assert.deepStrictEqual(r.values, { ptrBuild: { live: '12.1.5.1', ptr: '12.2.0.5', ptrGame: 'wowt', ptrs: { wowt: '12.2.0.5' }, beta: null, source: 'blizzard' }, liveRegions: { us: '12.1.5.1', eu: '12.1.5.1' }, ptrRaids: { build: '12.2.0.5', extra: { 2: 'B' } }, betaRaids: null, liveRaids: {}, liveSince: {},
     bigwigs: ['TheVenomousAbyss'], simc: { branch: 'midnight', live: '12.1.5.1', ptr: '12.2.0.5', profiles: ['MID2'] } });
   // instance 3 was on the PTR last time and is live now
-  const f2 = async u => /JournalInstance\/csv\?build/.test(u) ? res('ID,Name_lang\n1,A\n2,B\n3,C\n') : /JournalInstance/.test(u) ? res('ID,Name_lang\n1,A\n3,C\n') : f(u);
+  const f2 = async u => /JournalInstance\/csv\?build=12\.1\.5\.1$/.test(u) ? res('ID,Name_lang\n1,A\n3,C\n') : /JournalInstance\/csv\?build/.test(u) ? res('ID,Name_lang\n1,A\n2,B\n3,C\n') : f(u);
   const r2 = await W.collect({ f: f2, gh, env: {}, old: { ptrRaids: { extra: { 3: 'C', 2: 'B' } } } });
   assert.deepStrictEqual(r2.values.liveRaids, { 3: 'C' });
   // next patch on the second PTR (wowxptr) while wowt stays on the live build (12.2.0, Dec 2026): the newer PTR is read
   const f3 = async u => /products\/wowt\//.test(u) ? res(bz('12.1.5.1')) : /products\/wowxptr\//.test(u) ? res(bz('12.2.0.9'))
-    : /JournalInstance\/csv\?build=12\.2\.0\.9/.test(u) ? res('ID,Name_lang\n1,A\n4,New Raid\n') : f(u);
+    : /JournalInstance\/csv\?build=12\.2\.0\.9/.test(u) ? res('ID,Name_lang\n1,A\n4,New Raid\n')
+    : /JournalInstance\/csv$/.test(u) ? res('ID,Name_lang\n1,A\n4,New Raid\n') : f(u);   // unversioned = newest build: must not be used as live
   const r3 = await W.collect({ f: f3, gh, env: {} });
   assert.deepStrictEqual(r3.values.ptrBuild, { live: '12.1.5.1', ptr: '12.2.0.9', ptrGame: 'wowxptr', ptrs: { wowt: '12.1.5.1', wowxptr: '12.2.0.9' }, beta: null, source: 'blizzard' });
   assert.deepStrictEqual(r3.values.ptrRaids, { build: '12.2.0.9', extra: { 4: 'New Raid' } });
