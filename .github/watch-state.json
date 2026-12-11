@@ -13,7 +13,11 @@
   },
   "ptrRaids": {
    "build": "12.2.0.71371",
-   "extra": {}
+   "extra": {
+    "1327": "The Worldcore",
+    "1328": "The Gearhold",
+    "1329": "Thraegar's Stand"
+   }
   },
   "bigwigs": [
    "MarchOnQuelDanas",
