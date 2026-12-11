@@ -314,6 +314,11 @@ test('journal: draft fight from Adventure Guide rows (stages, council, adds, spe
   assert.strictEqual(m.gore_rain.type, 'movement');                         // description followed through $@spelldesc506
   assert.ok(!m.whelp_nip);                                                   // an add's own ability is left out
   assert.ok(Object.values(m).every(x => x.timesFrom === 'none'));
+  // 12.2.0 layout: no SpellName table, Spell has Name_lang (tools/journal-draft.js passes Spell for both): same draft
+  const names = Object.fromEntries(t.spellName.split('\n').slice(1).map(l => l.split(',')));
+  const spell122 = 'ID,Name_lang,' + t.spell.split('\n')[0].slice(3) + '\n' + t.spell.split('\n').slice(1).map(l => { const id = l.split(',')[0]; return `${id},${names[id]},${l.slice(id.length + 1)}`; }).join('\n');
+  const [d2] = J.draft({ ...t, spell: spell122, spellName: spell122 }, readTable, ['9'], { ptr: true });
+  assert.deepStrictEqual(d2.mechanics, d.mechanics);
 });
 
 test('bigwigs: rounded-duration ladders -> first casts per stage and difficulty, matched by spell id or name; logs are never overwritten', () => {

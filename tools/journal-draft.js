@@ -15,15 +15,24 @@ const arg = k => { const i = process.argv.indexOf('--' + k); return i > 0 ? proc
     const u = `https://wago.tools/db2/${n}/csv${build ? '?build=' + build : ''}`;
     for (let i = 1; ; i++) {
       let why;
-      try { const r = await fetch(u); const t = await r.text(); if (r.ok && /^\uFEFF?[\w"\[\]]+(,[\w"\[\]]+)+\r?$/.test(t.split('\n', 1)[0])) return t; why = `HTTP ${r.status}, starts with ${JSON.stringify(t.slice(0, 120))}`; }
+      try {
+        const r = await fetch(u); const t = await r.text(); if (r.ok && /^\uFEFF?[\w"\[\]]+(,[\w"\[\]]+)+\r?$/.test(t.split('\n', 1)[0])) return t;
+        if (/table not found/i.test(t)) return null;   // the table does not exist on this build
+        why = `HTTP ${r.status}, starts with ${JSON.stringify(t.slice(0, 120))}`;
+      }
       catch (e) { why = e.message; }
       process.stderr.write(`\n!! ${n} (try ${i}): ${why}\n`);
       if (i >= 4) throw new Error(`${n}: no CSV from ${u} (${why})`);
       await new Promise(r => setTimeout(r, 5000 * i));
     }
   };
-  const csv = arg('csv'), get = async n => csv ? fs.readFileSync(path.join(csv, n + '.csv'), 'utf8') : fetchCsv(n);
-  const t = {}; for (const [k, n] of [['encounter', 'JournalEncounter'], ['section', 'JournalEncounterSection'], ['creature', 'JournalEncounterCreature'], ['spellName', 'SpellName'], ['spell', 'Spell']]) { process.stderr.write(`${n}… `); t[k] = await get(n); }
+  const csv = arg('csv'), get = async n => csv ? (fs.existsSync(path.join(csv, n + '.csv')) ? fs.readFileSync(path.join(csv, n + '.csv'), 'utf8') : null) : fetchCsv(n);
+  const t = {}; for (const [k, n] of [['encounter', 'JournalEncounter'], ['section', 'JournalEncounterSection'], ['creature', 'JournalEncounterCreature'], ['spell', 'Spell'], ['spellName', 'SpellName']]) {
+    process.stderr.write(`${n}… `); t[k] = await get(n);
+    if (t[k] === null && k !== 'spellName') throw new Error(`${n}: table not found on build ${build || '(latest)'}`);
+  }
+  // 12.2.0: SpellName is gone, Spell has Name_lang (WoWDBDefs Spell.dbd layout AF96561F): names read from Spell
+  if (t.spellName === null) { process.stderr.write('(no SpellName table: names from Spell) '); t.spellName = t.spell; }
   let ids = (arg('encounters') || '').split(',').filter(Boolean);
   if (arg('instance')) { const I = new Set(arg('instance').split(',')); ids = readTable(t.encounter, { id: ['ID'], inst: ['JournalInstanceID'] }, o => I.has(o.inst)).map(r => r.id); }
   if (!ids.length) throw new Error('No encounter: pass --instance <id> or --encounters a,b');

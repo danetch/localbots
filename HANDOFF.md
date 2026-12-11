@@ -989,3 +989,7 @@ for minor-patch PTRs like 12.1.7).
   failed with "Column not found in CSV: ID" (an error page read as CSV): no fight drafts for The Worldcore / The Gearhold.
 - .github/workflows/fight-drafts.yml (workflow_dispatch: instances, build = watch-state PTR by default, beta): journal-draft, make-data,
   npm test, branch fight-drafts, PR merged by the workflow.
+- First fight-drafts run: wago "Table not found" for SpellName on 12.2.0.71371. WoWDBDefs: from 12.2.0 SpellName is gone and Spell carries
+  Name_lang (layout AF96561F). tools/journal-draft.js reads Spell first and uses it as the name table when SpellName does not exist (test:
+  same draft from the 12.2 layout). Every other wago table the app reads (Journal*, Item*, ItemSparse, bonus trees, Map, CraftingData*,
+  SkillLineAbility, SpellEffect, ItemLimitCategory) has the same columns on 12.1.7.71401 and 12.2.0.71371 (WoWDBDefs layouts compared).
