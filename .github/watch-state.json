@@ -2,17 +2,17 @@
  "values": {
   "ptrBuild": {
    "live": "12.1.7.71423",
-   "ptr": "12.2.0.71371",
+   "ptr": "12.2.0.71509",
    "ptrGame": "wowxptr",
    "ptrs": {
     "wowt": "12.1.7.71238",
-    "wowxptr": "12.2.0.71371"
+    "wowxptr": "12.2.0.71509"
    },
    "beta": "12.0.1.66220",
    "source": "blizzard"
   },
   "ptrRaids": {
-   "build": "12.2.0.71371",
+   "build": "12.2.0.71509",
    "extra": {
     "1327": "The Worldcore",
     "1328": "The Gearhold",
