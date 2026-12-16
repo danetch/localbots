@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-11T08:38:56.068Z",
+ "generated": "2026-12-16T16:24:09.074Z",
  "minApp": "0.5.0",
  "files": {
   "season.json": "b61af48f1de355b04ad8c7e7adf7999ea40eafce77ec53ea7d79cbf2ff28d3d3",
@@ -23,7 +23,7 @@
   "fights/sszorak.json": "bb16ecd8fe2e3c10205f3159c9130c8b459a0c8233e90b59c446aba577187e80",
   "fights/the_oracle.json": "2da93cbedf8cd748b046bdc2e7ce42c7da7de099b43ba36d6ff6b3c8c7c9a62a",
   "fights/twinfangs.json": "7ed2f21a0007c8aba280cdb5d1807bca2356a0df06c20bf7fca87dcbba329fdc",
-  "fights/ulatek.json": "b3253df1528b2f5a8a0f1b81e4b8015a07b51c5f5d7eaa7e9d18a61637b94d9e",
+  "fights/ulatek.json": "da710b54df2c6681364c0999ac2767a0d4520f462466547d48e3bd7da742fcef",
   "fights/vashnik.json": "d7a2bc4cf63314cac0dcf5f6d1445d15cb4db851157249fabda78c4e742fb9fe",
   "fights/vixilath.json": "24cc9f4c95519e7178ce120027c20365dcd5a3c3173b3fe897137e8e5d80c094",
   "fights/xal_atath.json": "65e3b054d78ba5efb5414c59340e8ef45ba65e5f706fc7cfe8defbf1ef9359ae"
