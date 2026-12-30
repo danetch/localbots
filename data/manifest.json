@@ -1,11 +1,11 @@
 {
- "generated": "2026-12-30T20:16:09.709Z",
+ "generated": "2026-12-30T20:20:36.935Z",
  "minApp": "0.5.0",
  "files": {
   "season.json": "b61af48f1de355b04ad8c7e7adf7999ea40eafce77ec53ea7d79cbf2ff28d3d3",
   "progression.json": "e08a8a28ac7277dc53be6f275fc3c0242a7d050051b3ed94204244f6d1f4bb49",
   "crafted.json": "b16dadad7871664c0822dc3f9e1abb47dc06238bd37b75ebd877659db3da5689",
-  "season-ptr.json": "3c9c317298698020289df84466b9ac2d7c4234522a67ef3a08f780318b5d9b04",
+  "season-ptr.json": "3854be5d1ac6bd7975f4f6404782d7c1ae2fd25f7df91ce7f6c3606413bb5fe0",
   "progression-ptr.json": "f6cfc96cff8464c26862f8ce27751fe256cc47ddde541416b50f312352fbe81b",
   "crafted-ptr.json": "3622a578f4e78f651348ab476b7f1ce3edab883d143d18b7b6d0f30b8388b55d",
   "fights/azhemoth.json": "2850beeb17e164cea7d3635126ed3d572890675132f092618dd741a80b40f07f",

@@ -65,7 +65,8 @@ async function collect({ f = fetch, gh, env = process.env, log = () => {}, old =
     const zones = await wcl.zones(), key = x => String(x).toLowerCase().replace(/[^a-z0-9]/g, '');
     for (const [id, raid] of previewLive) {
       const bosses = (pv.season.raidBosses?.[raid] || []).map(key); if (!bosses.length) continue;
-      const z = zones.filter(z => !z.frozen).map(z => ({ z, n: (z.encounters || []).filter(e => bosses.includes(key(e.name))).length })).sort((a, b) => b.n - a.n)[0];
+      // live zone only: a raid also has a "<name> (PTR)" zone with the same bosses, whose testing kills are not the season start
+      const z = zones.filter(z => !z.frozen && !/\((ptr|beta)\)\s*$/i.test(z.name)).map(z => ({ z, n: (z.encounters || []).filter(e => bosses.includes(key(e.name))).length })).sort((a, b) => b.n - a.n)[0];
       if (!z || z.n < Math.ceil(bosses.length / 2)) return { raid, started: false, why: 'no Warcraft Logs zone with its bosses yet' };
       const first = z.z.encounters.find(e => key(e.name) === bosses[0]) || z.z.encounters.find(e => bosses.includes(key(e.name)));
       const since = Date.parse(out.liveSince[id]);

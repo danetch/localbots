@@ -1001,4 +1001,10 @@ for minor-patch PTRs like 12.1.7).
   NOT verified against the real API from here (no credentials, warcraftlogs.com blocked): check the next watch run (issue "New Warcraft
   Logs zone(s)" expected for 60 and maybe others; if none, the probe failed silently: run wcl.zones() in the browser on warcraftlogs.com).
 - data/season-ptr.json sources.warcraftLogsZone = 60 set by hand (zone name / bosses not checked from here). Next: tools/wcl-timeline.js
-  --zone 60 --encounter <id> for the fight drafts; tools/wcl-lust.js reads this zone for "ptr" fights. Tests: 95 pass.
+  --zone 60 --encounter <id> for the fight drafts; tools/wcl-lust.js reads this zone for "ptr" fights.
+- VERIFIED by a dispatched watch run (30 Dec): probe found 56-66 (issue #34): 56 Mythic+ Season 2 (PTR), 57 The Tidebound Grotto, 58 Arena,
+  59 The Worldcore, 60 The Worldcore (PTR), 61 The Gearhold, 62 The Gearhold (PTR), 63/64 Mythic+ Season 3 (+PTR), 65/66 Calibration
+  Chamber (+PTR). Each raid = a live zone (frozen until release) + a "(PTR)" zone. Follow-ups: probe goes on window after window (12 ids)
+  while the last window found a zone (max 6); seasonStart ignores "(PTR)" / "(Beta)" zones (testing kills after the live date would
+  otherwise start the season, and the PTR id would be written as the live zone). Open: sources.warcraftLogsZone holds ONE zone, MID3 has
+  two raids in separate zones (Gearhold PTR 62 not used by wcl-lust / wcl-timeline defaults). Tests: 95 pass.

@@ -531,7 +531,7 @@ test('watch: season start = previewed raid live + Warcraft Logs kills since then
     const f = async (u, o) => {
       if (/oauth\/token/.test(u)) return res({ access_token: 't' });
       if (/api\/v2\/client/.test(u)) { const q = JSON.parse(o.body);
-        if (/zones/.test(q.query)) return res({ data: { worldData: { zones: [{ id: 50, name: 'Old', frozen: true, encounters: [] }, { id: 58, name: 'The Next Raid', frozen: false, encounters: [{ id: 3001, name: "Boss One" }, { id: 3002, name: 'Boss Two' }] }] } } });
+        if (/zones/.test(q.query)) return res({ data: { worldData: { zones: [{ id: 50, name: 'Old', frozen: true, encounters: [] }, { id: 57, name: 'The Next Raid (PTR)', frozen: false, encounters: [{ id: 2901, name: 'Boss One' }, { id: 2902, name: 'Boss Two' }] }, { id: 58, name: 'The Next Raid', frozen: false, encounters: [{ id: 3001, name: "Boss One" }, { id: 3002, name: 'Boss Two' }] }] } } });
         if (/reports\(/.test(q.query)) killsAsked = q.variables; return res({ data: { reportData: { reports: { has_more_pages: false, data: [{ code: 'abc', fights: [{ id: 5, encounterID: 3001, kill: true }] }] } } } }); }
       if (/JournalInstance\/csv\?build/.test(u)) return res('ID,Name_lang\n1310,The Next Raid\n'); if (/JournalInstance/.test(u)) return res('ID,Name_lang\n1310,The Next Raid\n');
       if (/products\/wow\//.test(u)) return res('Region!STRING:0|VersionsName!String:0\nus|12.2.0.1\n'); if (/products/.test(u)) return res('', false);
@@ -569,6 +569,15 @@ test('wcl: zones adds the raid-testing zones missing from the list (probe above 
     return res({ data: { worldData: { zone: /id: 60\)/.test(q) ? { id: 60, name: 'Next Raid' } : null } } });
   };
   assert.deepStrictEqual((await W.client({ id: 'i', secret: 's', fetch: g }).zones()).map(x => x.id), [55, 60]);
+  // next window asked while the last one found a zone
+  const h = async (u, o) => {
+    if (/oauth/.test(u)) return res({ access_token: 't' });
+    const q = JSON.parse(o.body).query;
+    if (/zones/.test(q)) return res({ data: { worldData: { zones: [{ id: 55, name: 'M+' }] } } });
+    const w = {}; for (const m of q.matchAll(/z(\d+): zone/g)) if ([60, 70, 80].includes(+m[1])) w['z' + m[1]] = { id: +m[1], name: 'Z' + m[1] };
+    return res({ data: { worldData: w } });
+  };
+  assert.deepStrictEqual((await W.client({ id: 'i', secret: 's', fetch: h }).zones()).map(x => x.id), [55, 60, 70, 80]);
 });
 
 test('wcl: lustFight maps target classes and times from the pull', async () => {
