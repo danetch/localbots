@@ -532,7 +532,7 @@ test('watch: season start = previewed raid live + Warcraft Logs kills since then
       if (/oauth\/token/.test(u)) return res({ access_token: 't' });
       if (/api\/v2\/client/.test(u)) { const q = JSON.parse(o.body);
         if (/zones/.test(q.query)) return res({ data: { worldData: { zones: [{ id: 50, name: 'Old', frozen: true, encounters: [] }, { id: 58, name: 'The Next Raid', frozen: false, encounters: [{ id: 3001, name: "Boss One" }, { id: 3002, name: 'Boss Two' }] }] } } });
-        killsAsked = q.variables; return res({ data: { reportData: { reports: { has_more_pages: false, data: [{ code: 'abc', fights: [{ id: 5, encounterID: 3001, kill: true }] }] } } } }); }
+        if (/reports\(/.test(q.query)) killsAsked = q.variables; return res({ data: { reportData: { reports: { has_more_pages: false, data: [{ code: 'abc', fights: [{ id: 5, encounterID: 3001, kill: true }] }] } } } }); }
       if (/JournalInstance\/csv\?build/.test(u)) return res('ID,Name_lang\n1310,The Next Raid\n'); if (/JournalInstance/.test(u)) return res('ID,Name_lang\n1310,The Next Raid\n');
       if (/products\/wow\//.test(u)) return res('Region!STRING:0|VersionsName!String:0\nus|12.2.0.1\n'); if (/products/.test(u)) return res('', false);
       return res('', false);
@@ -546,6 +546,29 @@ test('watch: season start = previewed raid live + Warcraft Logs kills since then
     const ch = W.changes({ ...old, seasonStart: null }, r.values).find(c => c.key === 'seasonStart');
     assert.ok(ch && ch.seasonStarted);
   } finally { fs.rmSync(path.dirname(f0), { recursive: true, force: true }); }
+});
+
+test('wcl: zones adds the raid-testing zones missing from the list (probe above the highest id)', async () => {
+  const W = require('../lib/wcl'), asked = [];
+  const res = b => ({ ok: true, json: async () => b });
+  const f = async (u, o) => {
+    if (/oauth/.test(u)) return res({ access_token: 't' });
+    const q = JSON.parse(o.body).query; asked.push(q);
+    if (/zones/.test(q)) return res({ data: { worldData: { zones: [{ id: 53, name: 'Live', frozen: false, encounters: [] }, { id: 55, name: 'M+', frozen: false, encounters: [] }] } } });
+    return res({ data: { worldData: { z56: null, z57: null, z60: { id: 60, name: 'Next Raid', frozen: false, encounters: [{ id: 3101, name: 'Boss' }] } } } });
+  };
+  const z = await W.client({ id: 'i', secret: 's', fetch: f }).zones();
+  assert.deepStrictEqual(z.map(x => x.id), [53, 55, 60]);
+  assert.ok(/z56: zone\(id: 56\)/.test(asked[1]) && /z67: zone\(id: 67\)/.test(asked[1]));
+  // probe refused as a whole -> each id asked alone, failures ignored
+  const g = async (u, o) => {
+    if (/oauth/.test(u)) return res({ access_token: 't' });
+    const q = JSON.parse(o.body).query;
+    if (/zones/.test(q)) return res({ data: { worldData: { zones: [{ id: 55, name: 'M+', frozen: false }] } } });
+    if (/z56:/.test(q)) return res({ errors: [{ message: 'bad id' }] });
+    return res({ data: { worldData: { zone: /id: 60\)/.test(q) ? { id: 60, name: 'Next Raid' } : null } } });
+  };
+  assert.deepStrictEqual((await W.client({ id: 'i', secret: 's', fetch: g }).zones()).map(x => x.id), [55, 60]);
 });
 
 test('wcl: lustFight maps target classes and times from the pull', async () => {

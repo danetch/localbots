@@ -21,7 +21,7 @@
    "The Gearhold"
   ],
   "sources": {
-   "warcraftLogsZone": null,
+   "warcraftLogsZone": 60,
    "lorrgsZones": [],
    "bigwigs": []
   },
@@ -45,7 +45,7 @@
  "todo": [
   "season.tierSet: guessed \"MID3\" (simc profiles folder not found yet)",
   "season.upgradeTracks: from the new raid's drops (628 champion, 629 hero, 630 myth): check",
-  "season.sources: Warcraft Logs zone, Lorrgs zones and BigWigs folders (watch issues tell when they exist)",
+  "season.sources: Lorrgs zones and BigWigs folders (watch issues tell when they exist); Warcraft Logs zone 60 set by hand (raid-testing logs)",
   "season.craftedIlvl (331) and crafted-ptr.json (embellishments, ilvl): copied from the live season",
   "progression-ptr.json tracks champion, hero, myth: item levels not found in simc's PTR data (copied from the live season)",
   "progression-ptr.json: rank of each source (raid difficulty, M+ keys, Great Vault…) copied from the live season",

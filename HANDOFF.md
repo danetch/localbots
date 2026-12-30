@@ -993,3 +993,12 @@ for minor-patch PTRs like 12.1.7).
   Name_lang (layout AF96561F). tools/journal-draft.js reads Spell first and uses it as the name table when SpellName does not exist (test:
   same draft from the 12.2 layout). Every other wago table the app reads (Journal*, Item*, ItemSparse, bonus trees, Map, CraftingData*,
   SkillLineAbility, SpellEffect, ItemLimitCategory) has the same columns on 12.1.7.71401 and 12.2.0.71371 (WoWDBDefs layouts compared).
+
+=== 30 DEC: WARCRAFT LOGS RAID-TESTING ZONE 60 ===
+- User: https://www.warcraftlogs.com/zone/rankings/60/ shows fights of the next raid. The watch never reported it: worldData.zones (44 zones,
+  highest 55) leaves the testing zone out. lib/wcl.js zones() now also asks worldData.zone(id) for the 12 ids above the highest listed one
+  (one aliased query; if refused, each id alone; failures ignored) -> the "wcl" check and the seasonStart zone search see such zones.
+  NOT verified against the real API from here (no credentials, warcraftlogs.com blocked): check the next watch run (issue "New Warcraft
+  Logs zone(s)" expected for 60 and maybe others; if none, the probe failed silently: run wcl.zones() in the browser on warcraftlogs.com).
+- data/season-ptr.json sources.warcraftLogsZone = 60 set by hand (zone name / bosses not checked from here). Next: tools/wcl-timeline.js
+  --zone 60 --encounter <id> for the fight drafts; tools/wcl-lust.js reads this zone for "ptr" fights. Tests: 95 pass.
