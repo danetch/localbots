@@ -262,6 +262,61 @@
     "id": 55,
     "name": "Mythic+ Season 2",
     "frozen": false
+   },
+   {
+    "id": 56,
+    "name": "Mythic+ Season 2 (PTR)",
+    "frozen": true
+   },
+   {
+    "id": 57,
+    "name": "The Tidebound Grotto",
+    "frozen": true
+   },
+   {
+    "id": 58,
+    "name": "Arena",
+    "frozen": true
+   },
+   {
+    "id": 59,
+    "name": "The Worldcore",
+    "frozen": true
+   },
+   {
+    "id": 60,
+    "name": "The Worldcore (PTR)",
+    "frozen": false
+   },
+   {
+    "id": 61,
+    "name": "The Gearhold",
+    "frozen": true
+   },
+   {
+    "id": 62,
+    "name": "The Gearhold (PTR)",
+    "frozen": false
+   },
+   {
+    "id": 63,
+    "name": "Mythic+ Season 3",
+    "frozen": true
+   },
+   {
+    "id": 64,
+    "name": "Mythic+ Season 3 (PTR)",
+    "frozen": false
+   },
+   {
+    "id": 65,
+    "name": "Calibration Chamber",
+    "frozen": false
+   },
+   {
+    "id": 66,
+    "name": "Calibration Chamber (PTR)",
+    "frozen": false
    }
   ],
   "betaRaids": {
